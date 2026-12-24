@@ -26,7 +26,7 @@ public static class SaffronFarmerProjectSetup
         PlayerSettings.defaultInterfaceOrientation = UIOrientation.LandscapeLeft;
         PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
         PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
-        PlayerSettings.Android.minSdkVersion = Android最低();
+        PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel26;
         PlayerSettings.SetApiCompatibilityLevel(NamedBuildTarget.Android, ApiCompatibilityLevel.NET_Standard);
 
         EditorUserBuildSettings.buildAppBundle = false;
@@ -35,6 +35,4 @@ public static class SaffronFarmerProjectSetup
         Debug.Log("Saffron Farmer Android project prepared. Open Assets/Scenes/RadkanFarm.unity and press Play.");
     }
 
-    private static Android最低() => Android最低Version();
-    private static Android最低Version() => AndroidSdkVersions.AndroidApiLevel26;
 }
