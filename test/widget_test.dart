@@ -2,10 +2,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:saffron_farmer/main.dart';
 
 void main() {
-  testWidgets('shows the Radkan farm title', (tester) async {
+  testWidgets('shows the Radkan farm prototype and navigation', (tester) async {
     await tester.pumpWidget(const SaffronFarmerApp());
-    expect(find.textContaining('کشاورز زعفران‌کار'), findsOneWidget);
-    expect(find.text('نمای مزرعه'), findsOneWidget);
-    expect(find.text('داخل اتاقک'), findsOneWidget);
+    expect(find.text('کشاورز زعفران‌کار'), findsOneWidget);
+    expect(find.text('مزرعه'), findsOneWidget);
+    expect(find.text('اتاقک'), findsOneWidget);
+    expect(find.text('اطلاعات'), findsOneWidget);
   });
 }
