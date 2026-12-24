@@ -21,6 +21,18 @@ class FarmHomePage extends StatefulWidget {
 
 class _FarmHomePageState extends State<FarmHomePage> {
   bool interior = false, waterToPond = true, gateOpen = false;
+  Offset farmerPosition = const Offset(205, 355);
+  String actionMessage = 'کشاورز آماده کار در مزرعه است';
+
+  void moveFarmer(double dx, double dy) {
+    setState(() {
+      farmerPosition = Offset(
+        (farmerPosition.dx + dx).clamp(20.0, 365.0),
+        (farmerPosition.dy + dy).clamp(165.0, 510.0),
+      );
+      actionMessage = 'کشاورز در حال حرکت در مزرعه است';
+    });
+  }
   @override
   Widget build(BuildContext context) => Directionality(
     textDirection: TextDirection.rtl,
@@ -36,7 +48,7 @@ class _FarmHomePageState extends State<FarmHomePage> {
         Expanded(child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12),
           child: ClipRRect(borderRadius: BorderRadius.circular(20), child: CustomPaint(
-            painter: interior ? InteriorPainter() : FarmPainter(waterToPond: waterToPond, gateOpen: gateOpen),
+            painter: interior ? InteriorPainter() : FarmPainter(waterToPond: waterToPond, gateOpen: gateOpen, farmerPosition: farmerPosition),
             child: const SizedBox.expand(),
           )),
         )),
@@ -48,9 +60,24 @@ class _FarmHomePageState extends State<FarmHomePage> {
           ]),
           const SizedBox(height: 5),
           const Text('حقابه رودخانه رادکان: هر ۹ روز، به مدت ۲ ساعت', style: TextStyle(fontWeight: FontWeight.w600)),
+          const SizedBox(height: 8),
+          Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+            _moveButton(Icons.keyboard_arrow_right, () => moveFarmer(18, 0)),
+            _moveButton(Icons.keyboard_arrow_up, () => moveFarmer(0, -18)),
+            _moveButton(Icons.keyboard_arrow_down, () => moveFarmer(0, 18)),
+            _moveButton(Icons.keyboard_arrow_left, () => moveFarmer(-18, 0)),
+            const SizedBox(width: 8),
+            FilledButton(onPressed: () => setState(() => actionMessage = 'کشاورز: آماده کاشت و رسیدگی به زمین'), child: const Text('تعامل')),
+          ]),
+          Text(actionMessage, style: const TextStyle(fontSize: 12)),
         ])) else const Padding(padding: EdgeInsets.all(14), child: Text('اتاق اصلی ۴ × ۷ متر | دیوارهای کاهگلی')),
       ])),
     ),
+  );
+
+  Widget _moveButton(IconData icon, VoidCallback tap) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 2),
+    child: IconButton.filledTonal(onPressed: tap, icon: Icon(icon), tooltip: 'حرکت کشاورز'),
   );
 
   Widget _mode(String label, bool selected, VoidCallback tap) => FilledButton(
@@ -62,7 +89,8 @@ class _FarmHomePageState extends State<FarmHomePage> {
 
 class FarmPainter extends CustomPainter {
   final bool waterToPond, gateOpen;
-  FarmPainter({required this.waterToPond, required this.gateOpen});
+  final Offset farmerPosition;
+  FarmPainter({required this.waterToPond, required this.gateOpen, required this.farmerPosition});
   void label(Canvas c, String s, Offset o, double z, Color color) {
     final t = TextPainter(text: TextSpan(text: s, style: TextStyle(color: color, fontSize: z, fontWeight: FontWeight.bold)), textDirection: TextDirection.rtl)..layout();
     t.paint(c, o);
@@ -92,6 +120,15 @@ class FarmPainter extends CustomPainter {
     p.color=const Color(0xFFB9D5D4); c.drawRect(const Rect.fromLTWH(73,405,48,35),p);
     p.color=const Color(0xFF3D3329); c.drawRect(const Rect.fromLTWH(28,418,19,58),p);
     p.color=const Color(0xFFD4B16A); c.drawCircle(const Offset(42,447),3,p);
+    // کشاورز: سر، بدن و پاها
+    final person = Paint()..style = PaintingStyle.fill;
+    person.color = const Color(0xFF3B3025);
+    c.drawCircle(farmerPosition.translate(0, -13), 7, person);
+    person.color = const Color(0xFFB65D35);
+    c.drawRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: farmerPosition, width: 15, height: 22), const Radius.circular(4)), person);
+    final legs = Paint()..color = const Color(0xFF3B3025)..strokeWidth = 3..strokeCap = StrokeCap.round;
+    c.drawLine(farmerPosition.translate(-4, 10), farmerPosition.translate(-7, 18), legs);
+    c.drawLine(farmerPosition.translate(4, 10), farmerPosition.translate(7, 18), legs);
     label(c,'اتاقک کارگری',const Offset(24,490),12,Colors.white);
     label(c,'استخر ذخیره آب',const Offset(220,485),13,const Color(0xFF263D3F));
     label(c,'کانال آب',const Offset(295,116),11,Colors.white);
@@ -101,7 +138,7 @@ class FarmPainter extends CustomPainter {
     c.restore();
   }
   @override
-  bool shouldRepaint(covariant FarmPainter old) => old.waterToPond!=waterToPond || old.gateOpen!=gateOpen;
+  bool shouldRepaint(covariant FarmPainter old) => old.waterToPond!=waterToPond || old.gateOpen!=gateOpen || old.farmerPosition!=farmerPosition;
 }
 
 class InteriorPainter extends CustomPainter {
