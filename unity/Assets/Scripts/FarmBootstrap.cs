@@ -123,6 +123,7 @@ public static class FarmBootstrap
         cameraRoot.transform.localPosition = new Vector3(0, 1.55f, 0);
         var camera = cameraRoot.AddComponent<Camera>();
         camera.fieldOfView = 78f;
+        camera.tag = "MainCamera";
         cameraRoot.AddComponent<AudioListener>();
         player.AddComponent<FirstPersonTouchController>().SetCamera(cameraRoot.transform);
     }
