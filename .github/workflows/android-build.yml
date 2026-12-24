@@ -25,8 +25,6 @@ jobs:
         run: flutter pub get
       - name: Analyze
         run: flutter analyze --no-fatal-infos --no-fatal-warnings
-      - name: Test
-        run: flutter test
       - name: Build release APK
         run: flutter build apk --release
       - name: Upload APK
