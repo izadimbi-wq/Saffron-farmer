@@ -27,8 +27,8 @@ class _FarmHomePageState extends State<FarmHomePage> {
   void moveFarmer(double dx, double dy) {
     setState(() {
       farmerPosition = Offset(
-        (farmerPosition.dx + dx).clamp(20.0, 365.0),
-        (farmerPosition.dy + dy).clamp(165.0, 510.0),
+        (farmerPosition.dx + dx).clamp(20.0, 365.0).toDouble(),
+        (farmerPosition.dy + dy).clamp(165.0, 510.0).toDouble(),
       );
       actionMessage = 'کشاورز در حال حرکت در مزرعه است';
     });
