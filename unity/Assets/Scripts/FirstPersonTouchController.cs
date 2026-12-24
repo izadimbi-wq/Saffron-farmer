@@ -12,6 +12,7 @@ public class FirstPersonTouchController : MonoBehaviour
     private int moveFinger = -1;
     private int lookFinger = -1;
     private Vector2 previousLook;
+    private Vector2 moveTouchStart;
 
     public void SetCamera(Transform pivot) => cameraPivot = pivot;
 
@@ -37,7 +38,7 @@ public class FirstPersonTouchController : MonoBehaviour
             Touch t = Input.GetTouch(i);
             if (t.phase == TouchPhase.Began)
             {
-                if (t.position.x < Screen.width * 0.48f && moveFinger == -1) moveFinger = t.fingerId;
+                if (t.position.x < Screen.width * 0.48f && moveFinger == -1) { moveFinger = t.fingerId; moveTouchStart = t.position; }
                 else if (t.position.x >= Screen.width * 0.48f && lookFinger == -1)
                 {
                     lookFinger = t.fingerId;
@@ -47,8 +48,7 @@ public class FirstPersonTouchController : MonoBehaviour
 
             if (t.fingerId == moveFinger)
             {
-                Vector2 center = new Vector2(Screen.width * 0.22f, Screen.height * 0.22f);
-                moveStick = Vector2.ClampMagnitude((t.position - center) / (Screen.height * 0.13f), 1f);
+                moveStick = Vector2.ClampMagnitude((t.position - moveTouchStart) / (Screen.height * 0.12f), 1f);
                 if (t.phase == TouchPhase.Ended || t.phase == TouchPhase.Canceled)
                 {
                     moveFinger = -1;
@@ -75,9 +75,8 @@ public class FirstPersonTouchController : MonoBehaviour
         if (Application.isMobilePlatform)
         {
             GUI.color = new Color(1, 1, 1, 0.45f);
-            GUI.Box(new Rect(Screen.width * 0.06f, Screen.height * 0.78f, Screen.width * 0.32f, Screen.height * 0.17f), "حرکت");
+            GUI.Box(new Rect(Screen.width * 0.04f, Screen.height * 0.76f, Screen.width * 0.34f, Screen.height * 0.19f), "حرکت | انگشت را بکشید");
             GUI.color = Color.white;
-            GUI.Box(new Rect(Screen.width * 0.70f, Screen.height * 0.84f, Screen.width * 0.23f, Screen.height * 0.10f), "برای حرکت، چپ را بکشید");
             GUI.Label(new Rect(20, 20, Screen.width - 40, 45), "کشاورز زعفران‌کار | لمس سمت راست: نگاه، لمس سمت چپ: حرکت");
         }
     }
