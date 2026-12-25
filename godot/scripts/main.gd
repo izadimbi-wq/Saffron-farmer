@@ -15,6 +15,8 @@ func _ready() -> void:
 	_build_farm()
 	_build_farm_details()
 	_build_camera_and_light()
+	GameState.water_level_changed.connect(_update_pool_water_level)
+	_update_pool_water_level(GameState.pool_water_volume_m3 / 1000.0)
 
 func _mat(key: String, color: Color, roughness: float = 1.0) -> void:
 	var material := StandardMaterial3D.new()
@@ -362,6 +364,13 @@ func _build_farm_details() -> void:
 		var sz := 18.0 + float((i * 13) % 100)
 		if sx > -68.0 or sz < 30.0 or sz > 99.0:
 			_sphere(self, Vector3(0.8, 0.34, 0.62), Vector3(sx, 0.10, sz), mats["stone"], "Farm_Boundary_Stone")
+
+func _update_pool_water_level(level_m: float) -> void:
+	var water := get_node_or_null("Pool_Water_Surface") as MeshInstance3D
+	if water == null:
+		return
+	water.scale.y = maxf(0.1, level_m / 0.12)
+	water.position.y = 0.42 + level_m * 0.5
 
 func _build_camera_and_light() -> void:
 	var sun := DirectionalLight3D.new()
