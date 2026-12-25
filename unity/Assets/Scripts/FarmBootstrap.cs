@@ -25,7 +25,7 @@ public static class FarmBootstrap
         sun.shadowStrength = 0.72f;
         sun.transform.rotation = Quaternion.Euler(48f, -32f, 0f);
 
-        var ground = Make("Ground • Radkan soil", PrimitiveType.Cube, new Vector3(0, -0.55f, 12), new Vector3(110, 1, 100), Color.white);
+        var ground = Make("Ground • Radkan soil", PrimitiveType.Cube, new Vector3(0, -0.55f, 8), new Vector3(110, 1, 120), Color.white);
         ApplySurface(ground, new Color(0.25f, 0.18f, 0.11f), new Color(0.62f, 0.47f, 0.30f), 41, new Vector2(18, 18));
         BuildPond();
         BuildCanalAndRoad();
