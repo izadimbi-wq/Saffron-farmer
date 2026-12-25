@@ -15,6 +15,7 @@ func _ready() -> void:
 	_build_farm()
 	_build_farm_details()
 	_build_camera_and_light()
+	_build_player()
 	GameState.water_level_changed.connect(_update_pool_water_level)
 	_update_pool_water_level(GameState.pool_water_volume_m3 / 1000.0)
 
@@ -365,6 +366,27 @@ func _build_farm_details() -> void:
 		if sx > -68.0 or sz < 30.0 or sz > 99.0:
 			_sphere(self, Vector3(0.8, 0.34, 0.62), Vector3(sx, 0.10, sz), mats["stone"], "Farm_Boundary_Stone")
 
+func _build_player() -> void:
+	var player := CharacterBody3D.new()
+	player.name = "Player"
+	player.position = Vector3(-78.0, 0.9, 18.0)
+	player.set_script(load("res://scripts/player_controller.gd"))
+	add_child(player)
+	var collision := CollisionShape3D.new()
+	var shape := CapsuleShape3D.new()
+	shape.radius = 0.38
+	shape.height = 1.8
+	collision.shape = shape
+	player.add_child(collision)
+	var torso := _box(player, Vector3(0.72, 0.95, 0.42), Vector3(0, 0.05, 0), mats["blue"], "Player_Torso")
+	var head := _sphere(player, Vector3(0.42, 0.46, 0.42), Vector3(0, 0.78, 0), mats["plaster_light"], "Player_Head")
+	var camera := Camera3D.new()
+	camera.name = "Player_Camera"
+	camera.position = Vector3(0, 3.4, 6.8)
+	camera.rotation_degrees = Vector3(-18, 0, 0)
+	camera.current = false
+	player.add_child(camera)
+
 func _update_pool_water_level(level_m: float) -> void:
 	var water := get_node_or_null("Pool_Water_Surface") as MeshInstance3D
 	if water == null:
@@ -377,8 +399,7 @@ func _build_camera_and_light() -> void:
 	sun.rotation_degrees = Vector3(-48, -32, 0)
 	sun.light_energy = 1.25
 	add_child(sun)
-	# Farm-focused overview so the saffron rows, pool, worker room and canal
-	# are visible immediately when the project starts.
+	# Overview remains available as a fallback; the player camera is activated on spawn.
 	var camera := Camera3D.new()
 	camera.name = "Farm_Overview_Camera"
 	camera.position = Vector3(-42, 68, 175)
