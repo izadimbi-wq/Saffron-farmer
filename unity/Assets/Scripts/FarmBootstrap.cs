@@ -158,7 +158,7 @@ public static class FarmBootstrap
         };
         for (int i = 0; i < 8; i++)
         {
-            var fishRoot = new GameObject("River salmon fish " + (i + 1));
+            var fishRoot = new GameObject("River fish " + (i + 1));
             fishRoot.transform.position = new Vector3(15.5f + (i % 4) * 3f, -1.2f - (i % 3) * 1.1f, 10 + (i / 4) * 18f);
             var body = GameObject.CreatePrimitive(PrimitiveType.Sphere);
             body.name = "Fish body";
@@ -173,6 +173,35 @@ public static class FarmBootstrap
             tail.transform.localScale = new Vector3(0.07f, 0.26f, 0.24f);
             tail.GetComponent<Renderer>().material = Mat(fishColors[i % fishColors.Length]);
             tail.GetComponent<Collider>().enabled = false;
+
+            var dorsal = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+            dorsal.name = "Fish dorsal fin";
+            dorsal.transform.SetParent(fishRoot.transform, false);
+            dorsal.transform.localPosition = new Vector3(0f, 0.115f, 0.02f);
+            dorsal.transform.localScale = new Vector3(0.055f, 0.13f, 0.22f);
+            dorsal.GetComponent<Renderer>().material = Mat(fishColors[i % fishColors.Length]);
+            dorsal.GetComponent<Collider>().enabled = false;
+
+            for (int side = -1; side <= 1; side += 2)
+            {
+                var eye = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+                eye.name = "Fish eye";
+                eye.transform.SetParent(fishRoot.transform, false);
+                eye.transform.localPosition = new Vector3(side * 0.085f, 0.045f, 0.22f);
+                eye.transform.localScale = new Vector3(0.045f, 0.045f, 0.045f);
+                eye.GetComponent<Renderer>().material = Mat(new Color(0.025f, 0.025f, 0.022f));
+                eye.GetComponent<Collider>().enabled = false;
+
+                var pectoral = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+                pectoral.name = "Fish pectoral fin";
+                pectoral.transform.SetParent(fishRoot.transform, false);
+                pectoral.transform.localPosition = new Vector3(side * 0.105f, -0.035f, 0.02f);
+                pectoral.transform.localScale = new Vector3(0.11f, 0.035f, 0.19f);
+                pectoral.transform.localRotation = Quaternion.Euler(0f, side * 24f, side * 18f);
+                pectoral.GetComponent<Renderer>().material = Mat(fishColors[i % fishColors.Length]);
+                pectoral.GetComponent<Collider>().enabled = false;
+            }
+
             var swim = fishRoot.AddComponent<PondFishSwim>();
             swim.Initialize(fishRoot.transform.position, 2.5f + (i % 3), 4f + (i % 2) * 2f, 0.28f + (i % 3) * 0.08f, i * 0.8f);
         }
