@@ -150,7 +150,8 @@ public static class FarmBootstrap
     private static void BuildPlayer()
     {
         var player = new GameObject("First Person Farmer");
-        player.transform.position = new Vector3(28f, 1.2f, -12f);\n        player.transform.rotation = Quaternion.Euler(0f, -90f, 0f);
+        player.transform.position = new Vector3(28f, 1.2f, -12f);
+        player.transform.rotation = Quaternion.Euler(0f, -90f, 0f);
         var cc = player.AddComponent<CharacterController>();
         cc.height = 1.8f;
         cc.radius = 0.32f;
