@@ -114,6 +114,14 @@ func _build_village() -> void:
 	_box(self, Vector3(13, 0.14, 108), Vector3(0, 0.03, -73), mats["asphalt"], "Radkan_Asphalt_Street")
 	_box(self, Vector3(18, 0.12, 108), Vector3(0, -0.015, -73), mats["road_edge"], "Street_Shoulder")
 	_box(self, Vector3(13, 0.15, 108), Vector3(0, 0.08, -73), mats["asphalt"], "Street_Surface")
+	# Narrow village sidewalks and low curbs separate shop fronts from the asphalt.
+	for sidewalk_side: float in [-1.0, 1.0]:
+		_box(self, Vector3(2.4, 0.16, 108), Vector3(sidewalk_side * 7.7, 0.12, -73), mats["stone"], "Village_Sidewalk")
+		_box(self, Vector3(0.18, 0.22, 108), Vector3(sidewalk_side * 6.55, 0.15, -73), mats["white"], "Sidewalk_Curb")
+	# Short broken center markings make the paved street read clearly at driving scale.
+	for mark_index in range(12):
+		var mark_z: float = -121.0 + float(mark_index) * 8.7
+		_box(self, Vector3(0.16, 0.025, 3.8), Vector3(0, 0.17, mark_z), mats["white"], "Street_Center_Marking")
 	for side: float in [-1.0, 1.0]:
 		for i: int in range(4):
 			var z: float = -116.0 + float(i) * 25.0
