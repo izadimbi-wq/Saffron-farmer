@@ -18,34 +18,42 @@ func _ready() -> void:
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_E:
-			driving_enabled = not driving_enabled
-			if driving_enabled:
-				_set_camera()
-			else:
-				chase_camera.current = false
-				cabin_camera.current = false
-				get_tree().current_scene.get_node("Farm_Overview_Camera").current = true
-		elif event.keycode == KEY_C and driving_enabled:
-			camera_mode = 1 - camera_mode
-			_set_camera()
+			toggle_driving()
+		elif event.keycode == KEY_C:
+			toggle_camera()
+
+func toggle_driving() -> void:
+	driving_enabled = not driving_enabled
+	if driving_enabled:
+		_set_camera()
+	else:
+		chase_camera.current = false
+		cabin_camera.current = false
+		get_tree().current_scene.get_node("Farm_Overview_Camera").current = true
+
+func toggle_camera() -> void:
+	if not driving_enabled:
+		return
+	camera_mode = 1 - camera_mode
+	_set_camera()
 
 func _physics_process(delta: float) -> void:
 	if not driving_enabled:
 		velocity = Vector3.ZERO
 		return
 	var throttle := 0.0
-	if Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP):
+	if Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP) or GameState.touch_forward:
 		throttle += 1.0
-	if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN):
+	if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN) or GameState.touch_reverse:
 		throttle -= 1.0
 	var target_speed := forward_speed if throttle > 0.0 else -reverse_speed
 	if is_zero_approx(throttle):
 		target_speed = 0.0
 	current_speed = move_toward(current_speed, target_speed * absf(throttle), acceleration * delta)
 	var steer := 0.0
-	if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT):
+	if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT) or GameState.touch_left:
 		steer += 1.0
-	if Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT):
+	if Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT) or GameState.touch_right:
 		steer -= 1.0
 	if absf(current_speed) > 0.15:
 		rotate_y(steer * steering_rate * delta * signf(current_speed))
