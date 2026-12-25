@@ -177,14 +177,29 @@ public static class FarmBootstrap
 
         private static void BuildCanalAndRoad()
     {
-        Make("Dirt road", PrimitiveType.Cube, new Vector3(0, -0.02f, -20), new Vector3(100, 0.12f, 5), new Color(0.35f, 0.29f, 0.21f));
-        Make("Water channel", PrimitiveType.Cube, new Vector3(0, 0.02f, -15), new Vector3(100, 0.18f, 0.8f), new Color(0.16f, 0.43f, 0.49f));
-        Make("Canal bank north", PrimitiveType.Cube, new Vector3(0, 0.12f, -15.55f), new Vector3(100, 0.35f, 0.18f), new Color(0.46f, 0.38f, 0.27f));
-        Make("Canal bank south", PrimitiveType.Cube, new Vector3(0, 0.12f, -14.45f), new Vector3(100, 0.35f, 0.18f), new Color(0.46f, 0.38f, 0.27f));
-        Make("Channel branch", PrimitiveType.Cube, new Vector3(10, 0.03f, -9), new Vector3(0.8f, 0.18f, 12), new Color(0.16f, 0.43f, 0.49f));
-        Make("Branch bank west", PrimitiveType.Cube, new Vector3(9.45f, 0.12f, -9), new Vector3(0.18f, 0.35f, 12), new Color(0.46f, 0.38f, 0.27f));
-        Make("Branch bank east", PrimitiveType.Cube, new Vector3(10.55f, 0.12f, -9), new Vector3(0.18f, 0.35f, 12), new Color(0.46f, 0.38f, 0.27f));
-        Make("Water gate • pond branch", PrimitiveType.Cube, new Vector3(10, 0.4f, -9), new Vector3(1.1f, 1.0f, 0.18f), new Color(0.25f, 0.22f, 0.17f)).AddComponent<FarmInteraction>();
+        // جهت زمین: شرق-غرب. کانال از جنوب، کنار جاده خاکی، به سمت شمال و استخر می‌آید.
+        // محور شمال در صحنه Unity برابر +Z و جنوب برابر -Z است.
+        var earth = new Color(0.35f, 0.29f, 0.21f);
+        var bank = new Color(0.46f, 0.38f, 0.27f);
+        var water = new Color(0.16f, 0.43f, 0.49f);
+
+        // جاده خاکی دسترسی در ضلع جنوبی زمین، با امتداد شرقی-غربی.
+        Make("South dirt access road • east-west", PrimitiveType.Cube,
+            new Vector3(0, -0.02f, -39), new Vector3(100, 0.12f, 5), earth);
+
+        // کانال روباز در امتداد جنوب به شمال؛ در انتها به استخر اصلی متصل می‌شود.
+        Make("Open irrigation canal • south to north", PrimitiveType.Cube,
+            new Vector3(20, 0.02f, -22), new Vector3(0.8f, 0.18f, 30), water);
+        Make("Canal bank west", PrimitiveType.Cube,
+            new Vector3(19.45f, 0.12f, -22), new Vector3(0.18f, 0.35f, 30), bank);
+        Make("Canal bank east", PrimitiveType.Cube,
+            new Vector3(20.55f, 0.12f, -22), new Vector3(0.18f, 0.35f, 30), bank);
+
+        // ورودی آب از سمت جنوب و دریچه کنترل پیش از ورود به استخر در شمال.
+        Make("Canal south intake", PrimitiveType.Cube,
+            new Vector3(20, 0.03f, -36.5f), new Vector3(1.0f, 0.2f, 1.0f), water);
+        Make("Water gate • pond inlet north", PrimitiveType.Cube,
+            new Vector3(20, 0.48f, -8), new Vector3(1.1f, 1.0f, 0.18f), new Color(0.25f, 0.22f, 0.17f)).AddComponent<FarmInteraction>();
     }
 
     private static void BuildField()
