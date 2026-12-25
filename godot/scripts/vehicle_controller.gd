@@ -24,7 +24,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			else:
 				chase_camera.current = false
 				cabin_camera.current = false
-				get_viewport().get_camera_3d().current = true
+				get_tree().current_scene.get_node("Farm_Overview_Camera").current = true
 		elif event.keycode == KEY_C and driving_enabled:
 			camera_mode = 1 - camera_mode
 			_set_camera()
