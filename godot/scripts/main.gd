@@ -272,7 +272,6 @@ func _build_farm() -> void:
 	vehicle.name = "MVM_X22_Pro_IE_Player_Vehicle"
 	vehicle.position = Vector3(-84, 0.65, 27)
 	vehicle.set_script(load("res://scripts/vehicle_controller.gd"))
-	add_child(vehicle)
 	var collision := CollisionShape3D.new()
 	var collision_shape := BoxShape3D.new()
 	collision_shape.size = Vector3(2.15, 1.35, 4.1)
@@ -305,6 +304,8 @@ func _build_farm() -> void:
 	cabin_camera.fov = 78
 	cabin_camera.current = false
 	vehicle.add_child(cabin_camera)
+	# Add the vehicle only after its cameras and collision are ready, so @onready references resolve.
+	add_child(vehicle)
 
 
 func _build_farm_details() -> void:
@@ -371,7 +372,6 @@ func _build_player() -> void:
 	player.name = "Player"
 	player.position = Vector3(-78.0, 0.9, 18.0)
 	player.set_script(load("res://scripts/player_controller.gd"))
-	add_child(player)
 	var collision := CollisionShape3D.new()
 	var shape := CapsuleShape3D.new()
 	shape.radius = 0.38
@@ -382,10 +382,12 @@ func _build_player() -> void:
 	var head := _sphere(player, Vector3(0.42, 0.46, 0.42), Vector3(0, 0.78, 0), mats["plaster_light"], "Player_Head")
 	var camera := Camera3D.new()
 	camera.name = "Player_Camera"
-	camera.position = Vector3(0, 3.4, 6.8)
-	camera.rotation_degrees = Vector3(-18, 0, 0)
+	camera.position = Vector3(0, 3.4, -6.8)
+	camera.rotation_degrees = Vector3(-18, 180, 0)
 	camera.current = false
 	player.add_child(camera)
+	# Add the player after its camera exists; its _ready() activates the follow camera.
+	add_child(player)
 
 func _update_pool_water_level(level_m: float) -> void:
 	var water := get_node_or_null("Pool_Water_Surface") as MeshInstance3D
