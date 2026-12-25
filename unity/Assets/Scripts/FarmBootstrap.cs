@@ -126,7 +126,11 @@ public static class FarmBootstrap
     {
         Make("Dirt road", PrimitiveType.Cube, new Vector3(0, -0.02f, -20), new Vector3(100, 0.12f, 5), new Color(0.35f, 0.29f, 0.21f));
         Make("Water channel", PrimitiveType.Cube, new Vector3(0, 0.02f, -15), new Vector3(100, 0.18f, 0.8f), new Color(0.16f, 0.43f, 0.49f));
+        Make("Canal bank north", PrimitiveType.Cube, new Vector3(0, 0.12f, -15.55f), new Vector3(100, 0.35f, 0.18f), new Color(0.46f, 0.38f, 0.27f));
+        Make("Canal bank south", PrimitiveType.Cube, new Vector3(0, 0.12f, -14.45f), new Vector3(100, 0.35f, 0.18f), new Color(0.46f, 0.38f, 0.27f));
         Make("Channel branch", PrimitiveType.Cube, new Vector3(10, 0.03f, -9), new Vector3(0.8f, 0.18f, 12), new Color(0.16f, 0.43f, 0.49f));
+        Make("Branch bank west", PrimitiveType.Cube, new Vector3(9.45f, 0.12f, -9), new Vector3(0.18f, 0.35f, 12), new Color(0.46f, 0.38f, 0.27f));
+        Make("Branch bank east", PrimitiveType.Cube, new Vector3(10.55f, 0.12f, -9), new Vector3(0.18f, 0.35f, 12), new Color(0.46f, 0.38f, 0.27f));
         Make("Water gate • pond branch", PrimitiveType.Cube, new Vector3(10, 0.4f, -9), new Vector3(1.1f, 1.0f, 0.18f), new Color(0.25f, 0.22f, 0.17f)).AddComponent<FarmInteraction>();
     }
 
