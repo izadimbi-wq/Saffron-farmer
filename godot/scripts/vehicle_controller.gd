@@ -24,12 +24,13 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 func toggle_driving() -> void:
 	driving_enabled = not driving_enabled
+	GameState.vehicle_mode = driving_enabled
 	if driving_enabled:
 		_set_camera()
 	else:
 		chase_camera.current = false
 		cabin_camera.current = false
-		get_tree().current_scene.get_node("Farm_Overview_Camera").current = true
+		get_tree().current_scene.get_node("Player/Player_Camera").current = true
 
 func toggle_camera() -> void:
 	if not driving_enabled:
