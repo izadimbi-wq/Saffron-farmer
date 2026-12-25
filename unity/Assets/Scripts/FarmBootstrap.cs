@@ -139,10 +139,11 @@ public static class FarmBootstrap
         {
             float x = -35f + col * 2.5f;
             float z = 5f + row * 2.7f;
-            var plant = Make("Saffron foliage", PrimitiveType.Sphere, new Vector3(x, 0.22f, z), new Vector3(0.22f, 0.55f, 0.18f), new Color(0.26f, 0.39f, 0.18f));
-            plant.transform.rotation = Quaternion.Euler(0, (row * 17 + col * 23) % 50, 12);
+            var leafTone = ((row + col) % 3 == 0) ? new Color(0.20f, 0.34f, 0.15f) : new Color(0.29f, 0.43f, 0.20f);
+            var plant = Make("Saffron foliage", PrimitiveType.Capsule, new Vector3(x, 0.22f, z), new Vector3(0.075f, 0.34f, 0.075f), leafTone);
+            plant.transform.rotation = Quaternion.Euler(0, (row * 17 + col * 23) % 50, 8);
             if ((row + col) % 4 == 0)
-                Make("Saffron flower", PrimitiveType.Sphere, new Vector3(x, 0.49f, z), new Vector3(0.19f, 0.13f, 0.19f), new Color(0.55f, 0.22f, 0.56f));
+                Make("Saffron flower", PrimitiveType.Sphere, new Vector3(x, 0.49f, z), new Vector3(0.15f, 0.10f, 0.15f), new Color(0.55f, 0.22f, 0.56f));
         }
     }
 
@@ -154,8 +155,16 @@ public static class FarmBootstrap
             Make("Fence post", PrimitiveType.Cube, new Vector3(x, 0.8f, -18), new Vector3(0.18f, 1.6f, 0.18f), wood);
             Make("Fence post", PrimitiveType.Cube, new Vector3(x, 0.8f, 48), new Vector3(0.18f, 1.6f, 0.18f), wood);
         }
-        Make("Fence rail north", PrimitiveType.Cube, new Vector3(0, 1.15f, -18), new Vector3(96, 0.12f, 0.12f), wood);
+        for (int z = -14; z <= 44; z += 4)
+        {
+            Make("Fence post west", PrimitiveType.Cube, new Vector3(-48, 0.8f, z), new Vector3(0.18f, 1.6f, 0.18f), wood);
+            Make("Fence post east", PrimitiveType.Cube, new Vector3(48, 0.8f, z), new Vector3(0.18f, 1.6f, 0.18f), wood);
+        }
+        Make("Fence rail north left", PrimitiveType.Cube, new Vector3(-25.5f, 1.15f, -18), new Vector3(45, 0.12f, 0.12f), wood);
+        Make("Fence rail north right", PrimitiveType.Cube, new Vector3(25.5f, 1.15f, -18), new Vector3(45, 0.12f, 0.12f), wood);
         Make("Fence rail south", PrimitiveType.Cube, new Vector3(0, 1.15f, 48), new Vector3(96, 0.12f, 0.12f), wood);
+        Make("Fence rail west", PrimitiveType.Cube, new Vector3(-48, 1.15f, 15), new Vector3(0.12f, 0.12f, 66), wood);
+        Make("Fence rail east", PrimitiveType.Cube, new Vector3(48, 1.15f, 15), new Vector3(0.12f, 0.12f, 66), wood);
         Make("Entrance gate", PrimitiveType.Cube, new Vector3(0, 0.9f, -18), new Vector3(3.2f, 1.7f, 0.16f), new Color(0.31f, 0.23f, 0.14f)).AddComponent<FarmInteraction>();
     }
 
