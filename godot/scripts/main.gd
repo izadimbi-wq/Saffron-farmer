@@ -137,13 +137,13 @@ func _build_roadside_life() -> void:
 	# Blue rural pickup parked beside the village street.
 	_box(self, Vector3(2.4, 1.15, 4.3), Vector3(8.8, 0.95, -82), mats["blue"], "Blue_Pickup_Body")
 	_box(self, Vector3(2.15, 1.05, 1.8), Vector3(8.8, 1.85, -83.0), mats["glass"], "Pickup_Cabin")
-	for x in [7.65, 9.95]:
-		for z in [-83.5, -80.7]:
+	for x: float in [7.65, 9.95]:
+		for z: float in [-83.5, -80.7]:
 			_sphere(self, Vector3(0.72, 0.72, 0.32), Vector3(x, 0.48, z), mats["dark"], "Pickup_Wheel")
 	# A simple tractor travelling along the village road.
 	_box(self, Vector3(2.0, 1.2, 2.8), Vector3(-5.0, 0.95, -54), mats["red"], "Tractor_Body")
 	_box(self, Vector3(1.7, 1.45, 1.5), Vector3(-5.0, 2.15, -54.4), mats["glass"], "Tractor_Cab")
-	for x in [-6.15, -3.85]:
+	for x: float in [-6.15, -3.85]:
 		_sphere(self, Vector3(0.95, 0.95, 0.42), Vector3(x, 0.55, -53.1), mats["dark"], "Tractor_Rear_Wheel")
 		_sphere(self, Vector3(0.62, 0.62, 0.34), Vector3(x, 0.42, -55.4), mats["dark"], "Tractor_Front_Wheel")
 	# Local sheep flock, shepherd and donkey at the start of the dirt track.
@@ -152,7 +152,7 @@ func _build_roadside_life() -> void:
 		var sz := -13.0 + float(i / 4) * 2.7
 		_sphere(self, Vector3(1.55, 1.05, 1.0), Vector3(sx, 0.85, sz), mats["sheep"], "Local_Sheep")
 		_sphere(self, Vector3(0.55, 0.58, 0.58), Vector3(sx + 0.72, 0.95, sz + 0.12), mats["wool_shadow"], "Sheep_Head")
-		for leg in [-0.38, 0.38]:
+		for leg: float in [-0.38, 0.38]:
 			_box(self, Vector3(0.13, 0.48, 0.14), Vector3(sx + leg, 0.28, sz + 0.2), mats["dark"], "Sheep_Leg")
 	# Herd dog beside the flock.
 	_sphere(self, Vector3(1.35, 0.72, 0.62), Vector3(2.2, 0.62, -12.8), mats["wood"], "Sheepdog_Body")
@@ -163,7 +163,7 @@ func _build_roadside_life() -> void:
 	_box(self, Vector3(0.08, 2.2, 0.08), Vector3(5.9, 1.0, -14.8), mats["wood"], "Shepherd_Staff")
 	_sphere(self, Vector3(1.65, 1.15, 0.7), Vector3(8.0, 0.85, -15.2), mats["wool_shadow"], "Donkey_Body")
 	_sphere(self, Vector3(0.65, 0.8, 0.58), Vector3(8.75, 1.25, -15.0), mats["wool_shadow"], "Donkey_Head")
-	for x in [7.5, 8.4]:
+	for x: float in [7.5, 8.4]:
 		_box(self, Vector3(0.16, 0.8, 0.18), Vector3(x, 0.4, -15.1), mats["dark"], "Donkey_Leg")
 
 func _build_dirt_road_and_channel() -> void:
@@ -173,10 +173,10 @@ func _build_dirt_road_and_channel() -> void:
 	_box(self, Vector3(1.35, 0.13, 112), Vector3(5.7, 0.27, 43), mats["water"], "Open_Canal_Water")
 	# Entry bridge over the canal.
 	_box(self, Vector3(6.0, 0.42, 5.0), Vector3(2.5, 0.5, 4), mats["stone"], "Small_Canal_Bridge")
-	for x in [0.0, 5.0]:
+	for x: float in [0.0, 5.0]:
 		_box(self, Vector3(0.16, 0.75, 5.0), Vector3(x, 0.9, 4), mats["white"], "Bridge_Edge")
 	# Farm sign on two posts, facing the approaching vehicle.
-	for x in [0.0, 4.2]:
+	for x: float in [0.0, 4.2]:
 		_box(self, Vector3(0.16, 2.4, 0.16), Vector3(x, 1.35, 8.2), mats["wood"], "Farm_Sign_Post")
 	_box(self, Vector3(4.5, 1.25, 0.18), Vector3(2.1, 2.35, 8.2), mats["crop"], "Farm_Sign_Board")
 	_box(self, Vector3(4.2, 0.08, 0.08), Vector3(2.1, 2.92, 8.08), mats["gold"], "Sign_Gold_Trim")
