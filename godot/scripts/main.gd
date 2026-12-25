@@ -1,105 +1,229 @@
 extends Node3D
 
-# First Godot milestone: a lightweight, procedural blockout of the dry Radkan
-# countryside. Detailed assets, vehicle driving and touch controls come later.
+# Radkan countryside visual milestone. Procedural low-poly scenery; authored
+# models, animation, driving and gameplay systems are separate future milestones.
+
+var mats: Dictionary = {}
 
 func _ready() -> void:
+	_create_materials()
 	_build_environment()
 	_build_ground()
-	_build_village_road()
-	_build_dirt_track()
-	_build_water_channel()
-	_build_farm_plot()
+	_build_village()
+	_build_roadside_life()
+	_build_dirt_road_and_channel()
+	_build_farm()
 	_build_camera_and_light()
 
-
-func _material(color: Color, roughness: float = 1.0) -> StandardMaterial3D:
+func _mat(key: String, color: Color, roughness: float = 1.0) -> void:
 	var material := StandardMaterial3D.new()
 	material.albedo_color = color
 	material.roughness = roughness
-	return material
+	mats[key] = material
 
+func _create_materials() -> void:
+	_mat("earth", Color(0.48, 0.37, 0.25))
+	_mat("earth_dark", Color(0.30, 0.22, 0.15))
+	_mat("asphalt", Color(0.105, 0.115, 0.12))
+	_mat("road_edge", Color(0.63, 0.54, 0.40))
+	_mat("plaster", Color(0.69, 0.57, 0.43))
+	_mat("plaster_light", Color(0.79, 0.68, 0.53))
+	_mat("roof", Color(0.32, 0.25, 0.19))
+	_mat("dark", Color(0.10, 0.105, 0.10))
+	_mat("glass", Color(0.13, 0.31, 0.36), 0.22)
+	_mat("blue", Color(0.045, 0.28, 0.62))
+	_mat("white", Color(0.83, 0.82, 0.75))
+	_mat("red", Color(0.55, 0.12, 0.075))
+	_mat("metal", Color(0.40, 0.43, 0.43))
+	_mat("water", Color(0.045, 0.27, 0.34), 0.2)
+	_mat("bank", Color(0.35, 0.27, 0.19))
+	_mat("soil", Color(0.28, 0.19, 0.12))
+	_mat("crop", Color(0.28, 0.39, 0.16))
+	_mat("crop_light", Color(0.48, 0.49, 0.20))
+	_mat("fence", Color(0.42, 0.39, 0.32))
+	_mat("stone", Color(0.52, 0.50, 0.44))
+	_mat("sheep", Color(0.78, 0.75, 0.66))
+	_mat("wool_shadow", Color(0.61, 0.59, 0.53))
+	_mat("wood", Color(0.30, 0.19, 0.10))
+	_mat("gold", Color(0.78, 0.59, 0.20))
 
-func _box(parent: Node3D, size: Vector3, position: Vector3, material: Material) -> MeshInstance3D:
-	var mesh_instance := MeshInstance3D.new()
+func _box(parent: Node3D, size: Vector3, pos: Vector3, material: Material, node_name: String = "Block") -> MeshInstance3D:
+	var item := MeshInstance3D.new()
 	var mesh := BoxMesh.new()
 	mesh.size = size
-	mesh_instance.mesh = mesh
-	mesh_instance.position = position
-	mesh_instance.material_override = material
-	parent.add_child(mesh_instance)
-	return mesh_instance
+	item.mesh = mesh
+	item.position = pos
+	item.material_override = material
+	item.name = node_name
+	parent.add_child(item)
+	return item
 
+func _sphere(parent: Node3D, size: Vector3, pos: Vector3, material: Material, node_name: String = "RoundedDetail") -> MeshInstance3D:
+	var item := MeshInstance3D.new()
+	var mesh := SphereMesh.new()
+	mesh.radius = 0.5
+	mesh.height = 1.0
+	item.mesh = mesh
+	item.scale = size
+	item.position = pos
+	item.material_override = material
+	item.name = node_name
+	parent.add_child(item)
+	return item
+
+func _cylinder(parent: Node3D, radius: float, height: float, pos: Vector3, material: Material, node_name: String = "Column") -> MeshInstance3D:
+	var item := MeshInstance3D.new()
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = radius
+	mesh.bottom_radius = radius
+	mesh.height = height
+	item.mesh = mesh
+	item.position = pos
+	item.material_override = material
+	item.name = node_name
+	parent.add_child(item)
+	return item
 
 func _build_environment() -> void:
 	var world := WorldEnvironment.new()
 	var environment := Environment.new()
 	environment.background_mode = Environment.BG_SKY
 	environment.sky = Sky.new()
-	environment.sky.sky_material = ProceduralSkyMaterial.new()
+	var sky_material := ProceduralSkyMaterial.new()
+	sky_material.sky_top_color = Color(0.16, 0.34, 0.53)
+	sky_material.sky_horizon_color = Color(0.78, 0.68, 0.52)
+	sky_material.ground_bottom_color = Color(0.28, 0.24, 0.19)
+	sky_material.ground_horizon_color = Color(0.62, 0.52, 0.39)
+	environment.sky.sky_material = sky_material
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
 	environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	world.environment = environment
 	add_child(world)
 
-
 func _build_ground() -> void:
-	var ground_material := _material(Color(0.48, 0.37, 0.25))
-	_box(self, Vector3(260, 1, 260), Vector3(0, -0.55, 0), ground_material)
+	_box(self, Vector3(300, 1, 300), Vector3(0, -0.55, 0), mats["earth"], "Dry_Radkan_Ground")
+	# Sparse dry scrub keeps the landscape arid rather than continuously green.
+	for i in range(34):
+		var x := float((i * 37) % 230) - 115.0
+		var z := float((i * 53) % 220) - 105.0
+		if absf(x) > 10.0 and not (x < -5.0 and z > 25.0 and z < 105.0):
+			_sphere(self, Vector3(1.0, 0.32, 0.8), Vector3(x, 0.05, z), mats["earth_dark"], "Dry_Scrub")
 
-
-func _build_village_road() -> void:
-	var asphalt := _material(Color(0.12, 0.13, 0.14))
-	_box(self, Vector3(12, 0.12, 100), Vector3(0, 0.03, -72), asphalt)
-	# Small roadside shop shells; later milestones replace these with authored assets.
-	var plaster := _material(Color(0.68, 0.56, 0.42))
+func _build_village() -> void:
+	# Main paved street through Radkan village.
+	_box(self, Vector3(13, 0.14, 108), Vector3(0, 0.03, -73), mats["asphalt"], "Radkan_Asphalt_Street")
+	_box(self, Vector3(18, 0.12, 108), Vector3(0, -0.015, -73), mats["road_edge"], "Street_Shoulder")
+	_box(self, Vector3(13, 0.15, 108), Vector3(0, 0.08, -73), mats["asphalt"], "Street_Surface")
 	for side in [-1.0, 1.0]:
-		for index in range(4):
-			var z := -112.0 + float(index) * 22.0
-			_box(self, Vector3(9, 5, 11), Vector3(side * 13.0, 2.5, z), plaster)
+		for i in range(4):
+			var z := -116.0 + float(i) * 25.0
+			var x := side * 14.5
+			_box(self, Vector3(9.0, 5.2, 11.0), Vector3(x, 2.6, z), mats["plaster"], "Village_Shop")
+			_box(self, Vector3(9.3, 0.45, 11.3), Vector3(x, 5.25, z), mats["roof"], "Shop_Roof")
+			_box(self, Vector3(2.6, 2.3, 0.16), Vector3(x, 2.15, z + (1.0 if side > 0 else -1.0) * 5.58), mats["dark"], "Shop_Door")
+			_box(self, Vector3(2.0, 1.5, 0.18), Vector3(x - side * 2.2, 3.0, z + (1.0 if side > 0 else -1.0) * 5.6), mats["glass"], "Shop_Window")
+			_box(self, Vector3(3.2, 0.55, 0.28), Vector3(x, 4.35, z + (1.0 if side > 0 else -1.0) * 5.65), mats["blue"], "Shop_Signboard")
+	# Small roundabout and Radkan astronomical tower landmark.
+	_cylinder(self, 5.0, 0.18, Vector3(0, 0.12, -132), mats["stone"], "Village_Roundabout")
+	_cylinder(self, 1.15, 5.0, Vector3(0, 2.7, -132), mats["plaster_light"], "Radkan_Tower_Base")
+	_cylinder(self, 1.35, 0.55, Vector3(0, 5.35, -132), mats["gold"], "Tower_Cap")
+	_cylinder(self, 0.16, 2.0, Vector3(0, 6.6, -132), mats["metal"], "Tower_Spire")
+	for angle in range(8):
+		var a := TAU * float(angle) / 8.0
+		var p := Vector3(cos(a) * 1.2, 3.2, -132 + sin(a) * 1.2)
+		_cylinder(self, 0.07, 1.5, p, mats["dark"], "Tower_Column")
 
+func _build_roadside_life() -> void:
+	# Blue rural pickup parked beside the village street.
+	_box(self, Vector3(2.4, 1.15, 4.3), Vector3(8.8, 0.95, -82), mats["blue"], "Blue_Pickup_Body")
+	_box(self, Vector3(2.15, 1.05, 1.8), Vector3(8.8, 1.85, -83.0), mats["glass"], "Pickup_Cabin")
+	for x in [7.65, 9.95]:
+		for z in [-83.5, -80.7]:
+			_sphere(self, Vector3(0.72, 0.72, 0.32), Vector3(x, 0.48, z), mats["dark"], "Pickup_Wheel")
+	# A simple tractor travelling along the village road.
+	_box(self, Vector3(2.0, 1.2, 2.8), Vector3(-5.0, 0.95, -54), mats["red"], "Tractor_Body")
+	_box(self, Vector3(1.7, 1.45, 1.5), Vector3(-5.0, 2.15, -54.4), mats["glass"], "Tractor_Cab")
+	for x in [-6.15, -3.85]:
+		_sphere(self, Vector3(0.95, 0.95, 0.42), Vector3(x, 0.55, -53.1), mats["dark"], "Tractor_Rear_Wheel")
+		_sphere(self, Vector3(0.62, 0.62, 0.34), Vector3(x, 0.42, -55.4), mats["dark"], "Tractor_Front_Wheel")
+	# Local sheep flock, shepherd and donkey at the start of the dirt track.
+	for i in range(8):
+		var sx := -8.0 + float(i % 4) * 2.2
+		var sz := -13.0 + float(i / 4) * 2.7
+		_sphere(self, Vector3(1.55, 1.05, 1.0), Vector3(sx, 0.85, sz), mats["sheep"], "Local_Sheep")
+		_sphere(self, Vector3(0.55, 0.58, 0.58), Vector3(sx + 0.72, 0.95, sz + 0.12), mats["wool_shadow"], "Sheep_Head")
+		for leg in [-0.38, 0.38]:
+			_box(self, Vector3(0.13, 0.48, 0.14), Vector3(sx + leg, 0.28, sz + 0.2), mats["dark"], "Sheep_Leg")
+	# Herd dog beside the flock.
+	_sphere(self, Vector3(1.35, 0.72, 0.62), Vector3(2.2, 0.62, -12.8), mats["wood"], "Sheepdog_Body")
+	_sphere(self, Vector3(0.55, 0.55, 0.52), Vector3(2.9, 0.78, -12.6), mats["wood"], "Sheepdog_Head")
+	# Shepherd figure and pack donkey, kept clear of the vehicle lane.
+	_box(self, Vector3(0.55, 1.35, 0.42), Vector3(5.2, 1.0, -15.0), mats["blue"], "Shepherd_Coat")
+	_sphere(self, Vector3(0.48, 0.48, 0.45), Vector3(5.2, 1.95, -15.0), mats["plaster_light"], "Shepherd_Head")
+	_box(self, Vector3(0.08, 2.2, 0.08), Vector3(5.9, 1.0, -14.8), mats["wood"], "Shepherd_Staff")
+	_sphere(self, Vector3(1.65, 1.15, 0.7), Vector3(8.0, 0.85, -15.2), mats["wool_shadow"], "Donkey_Body")
+	_sphere(self, Vector3(0.65, 0.8, 0.58), Vector3(8.75, 1.25, -15.0), mats["wool_shadow"], "Donkey_Head")
+	for x in [7.5, 8.4]:
+		_box(self, Vector3(0.16, 0.8, 0.18), Vector3(x, 0.4, -15.1), mats["dark"], "Donkey_Leg")
 
-func _build_dirt_track() -> void:
-	var dirt := _material(Color(0.38, 0.28, 0.19))
-	_box(self, Vector3(7, 0.08, 105), Vector3(0, 0.02, 30), dirt)
+func _build_dirt_road_and_channel() -> void:
+	_box(self, Vector3(8, 0.12, 115), Vector3(0, 0.02, 43), mats["earth_dark"], "Dirt_Road")
+	# Open irrigation channel runs beside the road; it is not a buried pipe.
+	_box(self, Vector3(2.3, 0.42, 112), Vector3(5.7, 0.03, 43), mats["bank"], "Open_Canal_Banks")
+	_box(self, Vector3(1.35, 0.13, 112), Vector3(5.7, 0.27, 43), mats["water"], "Open_Canal_Water")
+	# Entry bridge over the canal.
+	_box(self, Vector3(6.0, 0.42, 5.0), Vector3(2.5, 0.5, 4), mats["stone"], "Small_Canal_Bridge")
+	for x in [0.0, 5.0]:
+		_box(self, Vector3(0.16, 0.75, 5.0), Vector3(x, 0.9, 4), mats["white"], "Bridge_Edge")
+	# Farm sign on two posts, facing the approaching vehicle.
+	for x in [0.0, 4.2]:
+		_box(self, Vector3(0.16, 2.4, 0.16), Vector3(x, 1.35, 8.2), mats["wood"], "Farm_Sign_Post")
+	_box(self, Vector3(4.5, 1.25, 0.18), Vector3(2.1, 2.35, 8.2), mats["crop"], "Farm_Sign_Board")
+	_box(self, Vector3(4.2, 0.08, 0.08), Vector3(2.1, 2.92, 8.08), mats["gold"], "Sign_Gold_Trim")
 
-
-func _build_water_channel() -> void:
-	# Open irrigation channel beside the southern dirt road, not a pipe.
-	var bank := _material(Color(0.34, 0.27, 0.19))
-	var water := _material(Color(0.12, 0.35, 0.43), 0.25)
-	_box(self, Vector3(2.2, 0.35, 105), Vector3(5.4, 0.05, 30), bank)
-	_box(self, Vector3(1.25, 0.12, 105), Vector3(5.4, 0.22, 30), water)
-	# Small entry bridge over the channel.
-	var concrete := _material(Color(0.53, 0.51, 0.46))
-	_box(self, Vector3(5.5, 0.35, 4.5), Vector3(1.9, 0.48, 3), concrete)
-
-
-func _build_farm_plot() -> void:
-	var soil := _material(Color(0.30, 0.22, 0.14))
-	_box(self, Vector3(78, 0.16, 78), Vector3(-38, 0.08, 62), soil)
-	var saffron := _material(Color(0.30, 0.40, 0.19))
-	for row in range(11):
-		for col in range(15):
-			var x := -72.0 + float(col) * 4.5
-			var z := 30.0 + float(row) * 6.0
-			_box(self, Vector3(2.6, 0.12, 0.45), Vector3(x, 0.22, z), saffron)
-	# Storage pool footprint, fence line and small worker room blockout.
-	var pool_edge := _material(Color(0.48, 0.58, 0.60))
-	var pool_water := _material(Color(0.08, 0.29, 0.38), 0.2)
-	_box(self, Vector3(20, 0.35, 50), Vector3(-80, 0.15, 66), pool_edge)
-	_box(self, Vector3(18.5, 0.12, 48.5), Vector3(-80, 0.36, 66), pool_water)
-	var room := _material(Color(0.24, 0.22, 0.19))
-	_box(self, Vector3(10, 3.2, 4), Vector3(-91, 1.8, 35), room)
-
+func _build_farm() -> void:
+	_box(self, Vector3(82, 0.18, 82), Vector3(-39, 0.08, 65), mats["soil"], "Saffron_Field")
+	# Distinct planted saffron rows, separated by visible bare-earth furrows.
+	for row in range(13):
+		var z := 31.0 + float(row) * 5.6
+		_box(self, Vector3(72, 0.22, 0.72), Vector3(-39, 0.28, z), mats["crop"], "Saffron_Row")
+		for col in range(18):
+			var x := -73.0 + float(col) * 4.0
+			_sphere(self, Vector3(0.55, 0.5, 0.7), Vector3(x, 0.62, z), mats["crop_light"], "Saffron_Clump")
+	# Large 20 x 50 m storage pool footprint and independent perimeter fence.
+	_box(self, Vector3(20, 0.42, 50), Vector3(-82, 0.2, 67), mats["stone"], "Pool_Rim_20x50m")
+	_box(self, Vector3(18.5, 0.12, 48.5), Vector3(-82, 0.48, 67), mats["water"], "Pool_Water_Surface")
+	for x in [-93.0, -71.0]:
+		for z in [40.0, 94.0]:
+			_box(self, Vector3(0.22, 1.7, 0.22), Vector3(x, 0.95, z), mats["fence"], "Pool_Fence_Corner")
+	for x in range(9):
+		var px := -93.0 + float(x) * 2.75
+		_box(self, Vector3(0.16, 1.5, 0.16), Vector3(px, 0.85, 40), mats["fence"], "Pool_Fence_Post")
+		_box(self, Vector3(0.16, 1.5, 0.16), Vector3(px, 0.85, 94), mats["fence"], "Pool_Fence_Post")
+	_box(self, Vector3(0.18, 1.35, 54), Vector3(-93, 0.8, 67), mats["fence"], "Pool_Fence_Side")
+	_box(self, Vector3(0.18, 1.35, 54), Vector3(-71, 0.8, 67), mats["fence"], "Pool_Fence_Side")
+	# Worker room: dark cement/sand exterior and bitumen-like flat roof.
+	_box(self, Vector3(10, 3.3, 4), Vector3(-96, 1.8, 34), mats["plaster"], "Worker_Room_10x4m")
+	_box(self, Vector3(10.3, 0.28, 4.3), Vector3(-96, 3.58, 34), mats["dark"], "Worker_Room_Roof")
+	# East-facing metal door and south-facing window.
+	_box(self, Vector3(0.12, 2.2, 1.0), Vector3(-90.92, 1.15, 34), mats["metal"], "Worker_Room_Metal_Door")
+	_box(self, Vector3(0.10, 0.72, 1.0), Vector3(-90.84, 2.55, 34), mats["glass"], "Door_Upper_Glass")
+	_box(self, Vector3(2.4, 1.55, 0.12), Vector3(-96, 2.15, 31.92), mats["glass"], "Pool_Facing_Window")
+	# White SUV blockout parked in front of the room.
+	_box(self, Vector3(2.2, 1.25, 4.2), Vector3(-84, 0.92, 27), mats["white"], "White_MVM_X22_Pro_IE")
+	_box(self, Vector3(1.95, 0.95, 1.9), Vector3(-84, 1.95, 27), mats["glass"], "SUV_Glass_Cabin")
+	for x in [-85.0, -83.0]:
+		for z in [25.7, 28.4]:
+			_sphere(self, Vector3(0.68, 0.68, 0.34), Vector3(x, 0.48, z), mats["dark"], "SUV_Wheel")
 
 func _build_camera_and_light() -> void:
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-48, -32, 0)
-	sun.light_energy = 1.15
+	sun.light_energy = 1.25
 	add_child(sun)
 	var camera := Camera3D.new()
-	camera.position = Vector3(88, 82, 118)
-	camera.look_at(Vector3(-28, 0, 22), Vector3.UP)
-	camera.fov = 52
+	camera.position = Vector3(108, 94, 132)
+	camera.look_at(Vector3(-37, 0, 8), Vector3.UP)
+	camera.fov = 58
+	camera.current = true
 	add_child(camera)
