@@ -119,7 +119,6 @@ public static class FarmBootstrap
                 Make("Pond fence post south", PrimitiveType.Cube, new Vector3(x, 0.85f, -6), new Vector3(0.10f, 1.7f, 0.10f), fence);
             if (x < 18 || x > 22)
                 Make("Pond fence post north", PrimitiveType.Cube, new Vector3(x, 0.85f, 46), new Vector3(0.10f, 1.7f, 0.10f), fence);
-            Make("Pond fence post north", PrimitiveType.Cube, new Vector3(x, 0.85f, 46), new Vector3(0.10f, 1.7f, 0.10f), fence);
         }
         for (int z = -4; z <= 44; z += 2)
         {
@@ -138,7 +137,7 @@ public static class FarmBootstrap
         Make("Pond fence west upper", PrimitiveType.Cube, new Vector3(9, 1.35f, 20), new Vector3(0.07f, 0.07f, 52f), fence);
         Make("Pond fence east lower", PrimitiveType.Cube, new Vector3(31, 0.55f, 20), new Vector3(0.07f, 0.07f, 52f), fence);
         Make("Pond fence east upper", PrimitiveType.Cube, new Vector3(31, 1.35f, 20), new Vector3(0.07f, 0.07f, 52f), fence);
-        var gate = Make("Pond access gate • north side", PrimitiveType.Cube, new Vector3(18.75f, 0.85f, 46), new Vector3(2.5f, 1.6f, 0.10f), fence);
+        var gate = Make("Pond access gate • north side", PrimitiveType.Cube, new Vector3(20f, 0.85f, 46), new Vector3(2.5f, 1.6f, 0.10f), fence);
         gate.AddComponent<FarmInteraction>();
 
         for (int i = 0; i < 9; i++)
@@ -302,7 +301,7 @@ public static class FarmBootstrap
     {
         var player = new GameObject("First Person Farmer");
         player.transform.position = new Vector3(0f, 1.2f, -30f);
-        player.transform.rotation = Quaternion.Euler(0f, -90f, 0f);
+        player.transform.rotation = Quaternion.Euler(0f, 0f, 0f);
         var cc = player.AddComponent<CharacterController>();
         cc.height = 1.8f;
         cc.radius = 0.32f;
