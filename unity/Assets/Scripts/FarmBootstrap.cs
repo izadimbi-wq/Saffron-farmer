@@ -301,7 +301,7 @@ public static class FarmBootstrap
                 var railLow = Make("Farm boundary lower rail", PrimitiveType.Cube,
                     new Vector3(center.x, 0.55f, center.z),
                     new Vector3((p1 - p0).magnitude, 0.07f, 0.07f), metal);
-                railLow.transform.rotation = Quaternion.LookRotation(direction, Vector3.up);
+                railLow.transform.rotation = Quaternion.FromToRotation(Vector3.right, direction);
                 var railHigh = Make("Farm boundary upper rail", PrimitiveType.Cube,
                     new Vector3(center.x, 1.35f, center.z),
                     new Vector3((p1 - p0).magnitude, 0.07f, 0.07f), metal);
