@@ -115,7 +115,8 @@ public static class FarmBootstrap
         // فنس فلزی دور تا دور استخر؛ دروازه دسترسی در ضلع شمالی.
         for (int x = 9; x <= 31; x += 2)
         {
-            Make("Pond fence post north", PrimitiveType.Cube, new Vector3(x, 0.85f, -6), new Vector3(0.10f, 1.7f, 0.10f), fence);
+            if (x < 18 || x > 22)
+                Make("Pond fence post north", PrimitiveType.Cube, new Vector3(x, 0.85f, -6), new Vector3(0.10f, 1.7f, 0.10f), fence);
             Make("Pond fence post south", PrimitiveType.Cube, new Vector3(x, 0.85f, 46), new Vector3(0.10f, 1.7f, 0.10f), fence);
         }
         for (int z = -4; z <= 44; z += 2)
@@ -159,14 +160,14 @@ public static class FarmBootstrap
             var body = GameObject.CreatePrimitive(PrimitiveType.Sphere);
             body.name = "Fish body";
             body.transform.SetParent(fishRoot.transform, false);
-            body.transform.localScale = new Vector3(0.72f, 0.22f, 0.18f);
+            body.transform.localScale = new Vector3(0.18f, 0.22f, 0.72f);
             body.GetComponent<Renderer>().material = Mat(fishColors[i % fishColors.Length]);
             body.GetComponent<Collider>().enabled = false;
             var tail = GameObject.CreatePrimitive(PrimitiveType.Sphere);
             tail.name = "Fish tail";
             tail.transform.SetParent(fishRoot.transform, false);
-            tail.transform.localPosition = new Vector3(-0.39f, 0f, 0f);
-            tail.transform.localScale = new Vector3(0.24f, 0.26f, 0.07f);
+            tail.transform.localPosition = new Vector3(0f, 0f, -0.39f);
+            tail.transform.localScale = new Vector3(0.07f, 0.26f, 0.24f);
             tail.GetComponent<Renderer>().material = Mat(fishColors[i % fishColors.Length]);
             tail.GetComponent<Collider>().enabled = false;
             var swim = fishRoot.AddComponent<PondFishSwim>();
