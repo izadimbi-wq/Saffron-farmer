@@ -159,7 +159,7 @@ public static class FarmBootstrap
         for (int i = 0; i < 8; i++)
         {
             var fishRoot = new GameObject("River salmon fish " + (i + 1));
-            fishRoot.transform.position = new Vector3(14 + (i % 4) * 4f, -1.2f - (i % 3) * 1.1f, 10 + (i / 4) * 18f);
+            fishRoot.transform.position = new Vector3(15.5f + (i % 4) * 3f, -1.2f - (i % 3) * 1.1f, 10 + (i / 4) * 18f);
             var body = GameObject.CreatePrimitive(PrimitiveType.Sphere);
             body.name = "Fish body";
             body.transform.SetParent(fishRoot.transform, false);
@@ -224,26 +224,36 @@ public static class FarmBootstrap
 
     private static void BuildFence()
     {
-        var wood = new Color(0.28f, 0.22f, 0.15f);
+        // حصار موقت پیرامونی برای دربرگرفتن جاده جنوبی، کانال، استخر و اتاقک شمال‌غربی.
+        // شکل دقیق مرز زرد تا دریافت فایل KML/مختصات گوشه‌ها، برداشت تقریبی است.
+        var metal = new Color(0.25f, 0.28f, 0.27f);
+        const float west = -48f, east = 48f, south = -45f, north = 62f;
+        const float postY = 0.9f;
+
+        // اضلاع شمالی و جنوبی؛ ورودی خودرو/کشاورز در ضلع جنوبی باز گذاشته می‌شود.
         for (int x = -48; x <= 48; x += 4)
         {
-            Make("Fence post", PrimitiveType.Cube, new Vector3(x, 0.8f, -18), new Vector3(0.18f, 1.6f, 0.18f), wood);
-            Make("Fence post", PrimitiveType.Cube, new Vector3(x, 0.8f, 48), new Vector3(0.18f, 1.6f, 0.18f), wood);
+            if (x < -2 || x > 2)
+                Make("Farm perimeter south post", PrimitiveType.Cube, new Vector3(x, postY, south), new Vector3(0.16f, 1.8f, 0.16f), metal);
+            Make("Farm perimeter north post", PrimitiveType.Cube, new Vector3(x, postY, north), new Vector3(0.16f, 1.8f, 0.16f), metal);
         }
-        for (int z = -14; z <= 44; z += 4)
+        Make("Farm south rail west", PrimitiveType.Cube, new Vector3(-25f, 1.15f, south), new Vector3(46f, 0.10f, 0.10f), metal);
+        Make("Farm south rail east", PrimitiveType.Cube, new Vector3(25f, 1.15f, south), new Vector3(46f, 0.10f, 0.10f), metal);
+        Make("Farm north rail", PrimitiveType.Cube, new Vector3(0f, 1.15f, north), new Vector3(96f, 0.10f, 0.10f), metal);
+        var entrance = Make("Farm entrance gate • south", PrimitiveType.Cube, new Vector3(0f, 0.95f, south), new Vector3(3.2f, 1.7f, 0.14f), new Color(0.31f, 0.23f, 0.14f));
+        entrance.AddComponent<FarmInteraction>();
+
+        // اضلاع شرقی و غربی، پیوسته و هم‌ارتفاع با دروازه.
+        for (int z = -44; z <= 60; z += 4)
         {
-            Make("Fence post west", PrimitiveType.Cube, new Vector3(-48, 0.8f, z), new Vector3(0.18f, 1.6f, 0.18f), wood);
-            Make("Fence post east", PrimitiveType.Cube, new Vector3(48, 0.8f, z), new Vector3(0.18f, 1.6f, 0.18f), wood);
+            Make("Farm perimeter west post", PrimitiveType.Cube, new Vector3(west, postY, z), new Vector3(0.16f, 1.8f, 0.16f), metal);
+            Make("Farm perimeter east post", PrimitiveType.Cube, new Vector3(east, postY, z), new Vector3(0.16f, 1.8f, 0.16f), metal);
         }
-        Make("Fence rail north left", PrimitiveType.Cube, new Vector3(-25.5f, 1.15f, -18), new Vector3(45, 0.12f, 0.12f), wood);
-        Make("Fence rail north right", PrimitiveType.Cube, new Vector3(25.5f, 1.15f, -18), new Vector3(45, 0.12f, 0.12f), wood);
-        Make("Fence rail south", PrimitiveType.Cube, new Vector3(0, 1.15f, 48), new Vector3(96, 0.12f, 0.12f), wood);
-        Make("Fence rail west", PrimitiveType.Cube, new Vector3(-48, 1.15f, 15), new Vector3(0.12f, 0.12f, 66), wood);
-        Make("Fence rail east", PrimitiveType.Cube, new Vector3(48, 1.15f, 15), new Vector3(0.12f, 0.12f, 66), wood);
-        Make("Entrance gate", PrimitiveType.Cube, new Vector3(0, 0.9f, -18), new Vector3(3.2f, 1.7f, 0.16f), new Color(0.31f, 0.23f, 0.14f)).AddComponent<FarmInteraction>();
+        Make("Farm west rail", PrimitiveType.Cube, new Vector3(west, 1.15f, 8.5f), new Vector3(0.10f, 0.10f, 107f), metal);
+        Make("Farm east rail", PrimitiveType.Cube, new Vector3(east, 1.15f, 8.5f), new Vector3(0.10f, 0.10f, 107f), metal);
     }
 
-    private static void BuildWorkerRoom()
+        private static void BuildWorkerRoom()
     {
         // اتاق ۱۰×۴ متر در شمال‌غربی استخر؛ درِ فلزی در شرق و پنجره جنوبی رو به آب.
         // مرکز اتاق در غرب (x کمتر از 9) و شمال (z بیشتر از 46) است.
