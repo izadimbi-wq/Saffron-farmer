@@ -6,6 +6,7 @@ using System.Collections.Generic;
 public static class FarmBootstrap
 {
     private static readonly Dictionary<Color32, Material> MaterialCache = new Dictionary<Color32, Material>();
+    private static GameObject FarmerVehicleRoot;
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void BuildWorld()
     {
@@ -260,7 +261,7 @@ public static class FarmBootstrap
             new Vector3(-18f, 0.48f, -48f), new Vector3(1.18f, 0.18f, 1.18f), towerShadow);
         Make("Radkan tower miniature upper decorative band", PrimitiveType.Cylinder,
             new Vector3(-18f, 2.55f, -48f), new Vector3(1.12f, 0.14f, 1.12f), new Color(0.68f, 0.49f, 0.31f));
-        Make("Radkan tower miniature crown", PrimitiveType.Cone,
+        Make("Radkan tower miniature crown", PrimitiveType.Cylinder,
             new Vector3(-18f, 3.05f, -48f), new Vector3(1.22f, 0.92f, 1.22f), towerShadow);
         Make("Radkan tower miniature top finial", PrimitiveType.Sphere,
             new Vector3(-18f, 3.58f, -48f), new Vector3(0.16f, 0.16f, 0.16f), new Color(0.70f, 0.57f, 0.34f));
@@ -547,6 +548,7 @@ public static class FarmBootstrap
 
         Quaternion carFacing = Quaternion.Euler(0f, 90f, 0f);
         var vehicleRoot = new GameObject("MVM X22 Pro IE • vehicle");
+        FarmerVehicleRoot = vehicleRoot;
         vehicleRoot.transform.SetPositionAndRotation(center, carFacing);
         GameObject CarPart(string name, PrimitiveType type, Vector3 local, Vector3 scale, Color color)
         {
@@ -635,6 +637,6 @@ public static class FarmBootstrap
         cameraRoot.AddComponent<AudioListener>();
         player.AddComponent<FirstPersonTouchController>().SetCamera(cameraRoot.transform);
         var arrival = player.AddComponent<FarmArrivalIntro>();
-        arrival.Configure(vehicleRoot.transform, cameraRoot.transform);
+        arrival.Configure(FarmerVehicleRoot.transform, cameraRoot.transform);
     }
 }
