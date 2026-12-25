@@ -268,6 +268,27 @@ public static class FarmBootstrap
             new Vector3(18.15f, 0.72f, -37.2f), new Vector3(0.18f, 0.72f, 3.2f), new Color(0.38f, 0.38f, 0.34f));
         Make("Bridge side parapet east", PrimitiveType.Cube,
             new Vector3(21.85f, 0.72f, -37.2f), new Vector3(0.18f, 0.72f, 3.2f), new Color(0.38f, 0.38f, 0.34f));
+        // تابلو مزرعه شاهگلی کنار پل، رو به خودرویی که از روستا وارد می‌شود.
+        var signPost = new Color(0.20f, 0.16f, 0.11f);
+        var signBoard = new Color(0.18f, 0.30f, 0.17f);
+        Make("Shahgoli farm sign post left", PrimitiveType.Cube,
+            new Vector3(23.1f, 1.15f, -39.1f), new Vector3(0.13f, 2.3f, 0.13f), signPost);
+        Make("Shahgoli farm sign post right", PrimitiveType.Cube,
+            new Vector3(23.1f, 1.15f, -37.2f), new Vector3(0.13f, 2.3f, 0.13f), signPost);
+        Make("Shahgoli saffron farm sign board", PrimitiveType.Cube,
+            new Vector3(23.1f, 2.05f, -38.15f), new Vector3(0.18f, 1.05f, 2.15f), signBoard);
+        var signTextObject = new GameObject("Shahgoli farm sign • Persian lettering");
+        signTextObject.transform.position = new Vector3(22.98f, 2.05f, -38.15f);
+        signTextObject.transform.rotation = Quaternion.Euler(0f, -90f, 0f);
+        var signText = signTextObject.AddComponent<TextMesh>();
+        signText.text = "مزرعه زعفران شاهگلی";
+        signText.anchor = TextAnchor.MiddleCenter;
+        signText.alignment = TextAlignment.Center;
+        signText.characterSize = 0.16f;
+        signText.fontSize = 64;
+        signText.color = new Color(1f, 0.91f, 0.58f);
+        signText.richText = false;
+        signTextObject.transform.localScale = new Vector3(1f, 1f, 1f);
         Make("Farm inner track • bridge to worker room", PrimitiveType.Cube,
             new Vector3(15f, 0.015f, 5f), new Vector3(3.2f, 0.13f, 82f), new Color(0.43f, 0.34f, 0.23f));
     }
