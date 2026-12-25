@@ -236,9 +236,11 @@ func _build_camera_and_light() -> void:
 	sun.rotation_degrees = Vector3(-48, -32, 0)
 	sun.light_energy = 1.25
 	add_child(sun)
+	# Close oblique overview: shop fronts, window frames, shades and both lamp rows
+	# occupy a much larger part of the screen than in the distant farm overview.
 	var camera := Camera3D.new()
-	camera.position = Vector3(108, 94, 132)
-	camera.look_at(Vector3(-37, 0, 8), Vector3.UP)
-	camera.fov = 58
+	camera.position = Vector3(30, 17, -12)
+	camera.look_at(Vector3(0, 2, -78), Vector3.UP)
+	camera.fov = 52
 	camera.current = true
 	add_child(camera)
