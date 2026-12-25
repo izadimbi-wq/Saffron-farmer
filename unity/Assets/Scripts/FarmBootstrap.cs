@@ -245,6 +245,37 @@ public static class FarmBootstrap
         var roof = new Color(0.25f, 0.22f, 0.18f);
         Make("Chenarān–Quchan main road • cinematic approach", PrimitiveType.Cube,
             new Vector3(-18f, -0.02f, -48f), new Vector3(100f, 0.16f, 4.5f), asphalt);
+        // میدان ورودی رادکان و ماکت کوچک برج تاریخی نجومی رادکان در مرکز آن.
+        var roundabout = Make("Radkan village entrance roundabout", PrimitiveType.Cylinder,
+            new Vector3(-18f, 0.035f, -48f), new Vector3(11.5f, 0.07f, 11.5f), new Color(0.48f, 0.40f, 0.29f));
+        roundabout.GetComponent<Collider>().enabled = false;
+        Make("Radkan roundabout central plinth", PrimitiveType.Cylinder,
+            new Vector3(-18f, 0.28f, -48f), new Vector3(3.0f, 0.42f, 3.0f), new Color(0.58f, 0.52f, 0.41f));
+        var towerBrick = new Color(0.58f, 0.39f, 0.25f);
+        var towerShadow = new Color(0.34f, 0.24f, 0.17f);
+        // ماکت یادمانی با بدنه استوانه‌ای آجری، حلقه‌های تزئینی و کلاهک مخروطی.
+        Make("Radkan astronomical tower miniature body", PrimitiveType.Cylinder,
+            new Vector3(-18f, 1.55f, -48f), new Vector3(1.05f, 2.55f, 1.05f), towerBrick);
+        Make("Radkan tower miniature lower stone band", PrimitiveType.Cylinder,
+            new Vector3(-18f, 0.48f, -48f), new Vector3(1.18f, 0.18f, 1.18f), towerShadow);
+        Make("Radkan tower miniature upper decorative band", PrimitiveType.Cylinder,
+            new Vector3(-18f, 2.55f, -48f), new Vector3(1.12f, 0.14f, 1.12f), new Color(0.68f, 0.49f, 0.31f));
+        Make("Radkan tower miniature crown", PrimitiveType.Cone,
+            new Vector3(-18f, 3.05f, -48f), new Vector3(1.22f, 0.92f, 1.22f), towerShadow);
+        Make("Radkan tower miniature top finial", PrimitiveType.Sphere,
+            new Vector3(-18f, 3.58f, -48f), new Vector3(0.16f, 0.16f, 0.16f), new Color(0.70f, 0.57f, 0.34f));
+        // تابلو کوچک معرفی بنای میدان.
+        var towerLabel = new GameObject("Radkan astronomical tower monument label");
+        towerLabel.transform.position = new Vector3(-18f, 0.92f, -46.45f);
+        towerLabel.transform.rotation = Quaternion.identity;
+        var labelText = towerLabel.AddComponent<TextMesh>();
+        labelText.text = "برج نجومی رادکان";
+        labelText.anchor = TextAnchor.MiddleCenter;
+        labelText.alignment = TextAlignment.Center;
+        labelText.characterSize = 0.12f;
+        labelText.fontSize = 48;
+        labelText.color = new Color(0.22f, 0.16f, 0.10f);
+        labelText.richText = false;
         Make("Radkan village road", PrimitiveType.Cube,
             new Vector3(-8f, -0.01f, -42.5f), new Vector3(34f, 0.14f, 3.6f), earthColor());
         // چند حجم ساده برای ایجاد حس عبور از روستا؛ بعداً با عکس‌های واقعی جایگزین می‌شوند.
