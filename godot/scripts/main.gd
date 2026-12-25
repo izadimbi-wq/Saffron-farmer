@@ -371,6 +371,7 @@ func _build_camera_and_light() -> void:
 	# Farm-focused overview so the saffron rows, pool, worker room and canal
 	# are visible immediately when the project starts.
 	var camera := Camera3D.new()
+	camera.name = "Farm_Overview_Camera"
 	camera.position = Vector3(-42, 68, 175)
 	camera.look_at(Vector3(-55, 1, 65), Vector3.UP)
 	camera.fov = 52
