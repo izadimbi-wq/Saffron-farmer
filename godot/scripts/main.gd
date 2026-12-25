@@ -40,6 +40,9 @@ func _create_materials() -> void:
 	_mat("soil", Color(0.28, 0.19, 0.12))
 	_mat("crop", Color(0.28, 0.39, 0.16))
 	_mat("crop_light", Color(0.48, 0.49, 0.20))
+	_mat("saffron_purple", Color(0.42, 0.16, 0.48))
+	_mat("saffron_lilac", Color(0.68, 0.38, 0.67))
+	_mat("saffron_yellow", Color(0.92, 0.67, 0.18))
 	_mat("fence", Color(0.42, 0.39, 0.32))
 	_mat("stone", Color(0.52, 0.50, 0.44))
 	_mat("sheep", Color(0.78, 0.75, 0.66))
@@ -220,13 +223,21 @@ func _build_dirt_road_and_channel() -> void:
 
 func _build_farm() -> void:
 	_box(self, Vector3(82, 0.18, 82), Vector3(-39, 0.08, 65), mats["soil"], "Saffron_Field")
-	# Distinct planted saffron rows, separated by visible bare-earth furrows.
+	# Distinct planted saffron rows, with purple autumn flowers like the real field photo.
 	for row in range(13):
 		var z := 31.0 + float(row) * 5.6
 		_box(self, Vector3(72, 0.22, 0.72), Vector3(-39, 0.28, z), mats["crop"], "Saffron_Row")
 		for col in range(18):
 			var x := -73.0 + float(col) * 4.0
-			_sphere(self, Vector3(0.55, 0.5, 0.7), Vector3(x, 0.62, z), mats["crop_light"], "Saffron_Clump")
+			_sphere(self, Vector3(0.48, 0.34, 0.52), Vector3(x, 0.55, z), mats["crop_light"], "Saffron_Leaf_Clump")
+			for petal_index in range(6):
+				var angle := TAU * float(petal_index) / 6.0
+				var petal_pos := Vector3(x + cos(angle) * 0.19, 0.78, z + sin(angle) * 0.19)
+				_sphere(self, Vector3(0.22, 0.11, 0.14), petal_pos, mats["saffron_purple"] if petal_index % 2 == 0 else mats["saffron_lilac"], "Purple_Saffron_Petal")
+			_sphere(self, Vector3(0.11, 0.12, 0.11), Vector3(x, 0.83, z), mats["saffron_yellow"], "Saffron_Flower_Center")
+	# Open side branch carries canal water westward into the storage pool, matching the field layout.
+	_box(self, Vector3(88, 0.38, 2.2), Vector3(-38.5, 0.05, 43), mats["bank"], "Open_Canal_Branch_Banks")
+	_box(self, Vector3(86, 0.12, 1.25), Vector3(-38.5, 0.27, 43), mats["water"], "Open_Canal_Branch_Water")
 	# Large 20 x 50 m storage pool footprint and independent perimeter fence.
 	_box(self, Vector3(20, 0.42, 50), Vector3(-82, 0.2, 67), mats["stone"], "Pool_Rim_20x50m")
 	_box(self, Vector3(18.5, 0.12, 48.5), Vector3(-82, 0.48, 67), mats["water"], "Pool_Water_Surface")
@@ -239,6 +250,9 @@ func _build_farm() -> void:
 		_box(self, Vector3(0.16, 1.5, 0.16), Vector3(px, 0.85, 94), mats["fence"], "Pool_Fence_Post")
 	_box(self, Vector3(0.18, 1.35, 54), Vector3(-93, 0.8, 67), mats["fence"], "Pool_Fence_Side")
 	_box(self, Vector3(0.18, 1.35, 54), Vector3(-71, 0.8, 67), mats["fence"], "Pool_Fence_Side")
+	# Separate access gate on the south-east side of the pool enclosure.
+	_box(self, Vector3(3.2, 1.45, 0.14), Vector3(-71.0, 0.88, 96.0), mats["metal"], "Pool_Access_Gate")
+	_box(self, Vector3(0.18, 1.7, 0.18), Vector3(-69.2, 0.95, 96.0), mats["fence"], "Pool_Gate_Post")
 	# Worker room: dark cement/sand exterior and bitumen-like flat roof.
 	_box(self, Vector3(10, 3.3, 4), Vector3(-96, 1.8, 34), mats["plaster"], "Worker_Room_10x4m")
 	_box(self, Vector3(10.3, 0.28, 4.3), Vector3(-96, 3.58, 34), mats["dark"], "Worker_Room_Roof")
