@@ -23,7 +23,7 @@ public class FarmInteraction : MonoBehaviour
     {
         active = !active;
         if (isDoor) transform.localRotation = originalRotation * Quaternion.Euler(0f, active ? 90f : 0f, 0f);
-        if (isGate) transform.localRotation = originalRotation * Quaternion.Euler(active ? 90f : 0f, 0f, 0f);
+        if (isGate) transform.localRotation = originalRotation * Quaternion.Euler(0f, active ? 90f : 0f, 0f);
         if (targetRenderer) targetRenderer.material.color = active ? new Color(0.25f, 0.65f, 0.75f) : originalColor;
     }
 
