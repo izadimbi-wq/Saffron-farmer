@@ -32,6 +32,7 @@ public static class FarmBootstrap
         BuildField();
         BuildFence();
         BuildWorkerRoom();
+        BuildFarmerVehicle();
         BuildPlayer();
     }
 
@@ -367,6 +368,56 @@ public static class FarmBootstrap
         RoomMake("Wood stove", PrimitiveType.Cube, new Vector3(-17.0f, 0.62f, -2.15f), new Vector3(0.9f, 1.2f, 0.85f), new Color(0.16f, 0.14f, 0.12f));
         RoomMake("Stove fire", PrimitiveType.Sphere, new Vector3(-16.52f, 0.78f, -2.15f), new Vector3(0.08f, 0.28f, 0.3f), new Color(1f, 0.28f, 0.025f));
         RoomMake("Bitumen roof", PrimitiveType.Cube, new Vector3(-13, 3.08f, -1), new Vector3(10.2f, 0.18f, 4.2f), new Color(0.12f, 0.12f, 0.11f));
+    }
+
+    private static void BuildFarmerVehicle()
+    {
+        // خودروی سفید MVM X22 کشاورز؛ جلوی درِ شرقی اتاقک، رو به در پارک شده است.
+        // محور طولی خودرو در راستای شمال-جنوب است؛ جلوی خودرو به سمت غرب و ورودی اتاق.
+        Vector3 center = new Vector3(11.7f, 0f, 52f);
+        Color pearlWhite = new Color(0.88f, 0.89f, 0.87f);
+        Color glass = new Color(0.12f, 0.19f, 0.22f);
+        Color rubber = new Color(0.045f, 0.048f, 0.05f);
+        Color trim = new Color(0.18f, 0.19f, 0.18f);
+
+        GameObject CarPart(string name, PrimitiveType type, Vector3 local, Vector3 scale, Color color)
+            => Make("MVM X22 • " + name, type, center + local, scale, color);
+
+        CarPart("lower body", PrimitiveType.Cube, new Vector3(0f, 0.72f, 0f), new Vector3(1.78f, 0.62f, 4.18f), pearlWhite);
+        CarPart("hood", PrimitiveType.Cube, new Vector3(0f, 1.02f, -1.42f), new Vector3(1.72f, 0.22f, 1.05f), pearlWhite);
+        CarPart("roof", PrimitiveType.Cube, new Vector3(0f, 1.63f, 0.18f), new Vector3(1.55f, 0.18f, 2.0f), pearlWhite);
+        CarPart("front windshield", PrimitiveType.Cube, new Vector3(0f, 1.36f, -0.91f), new Vector3(1.48f, 0.52f, 0.07f), glass);
+        CarPart("rear windshield", PrimitiveType.Cube, new Vector3(0f, 1.36f, 1.22f), new Vector3(1.42f, 0.48f, 0.07f), glass);
+        CarPart("left side windows", PrimitiveType.Cube, new Vector3(-0.79f, 1.38f, 0.12f), new Vector3(0.045f, 0.43f, 1.75f), glass);
+        CarPart("right side windows", PrimitiveType.Cube, new Vector3(0.79f, 1.38f, 0.12f), new Vector3(0.045f, 0.43f, 1.75f), glass);
+        CarPart("front grille", PrimitiveType.Cube, new Vector3(0f, 0.76f, -2.105f), new Vector3(0.72f, 0.22f, 0.045f), trim);
+        CarPart("front bumper", PrimitiveType.Cube, new Vector3(0f, 0.48f, -2.13f), new Vector3(1.78f, 0.18f, 0.16f), trim);
+        CarPart("rear bumper", PrimitiveType.Cube, new Vector3(0f, 0.48f, 2.13f), new Vector3(1.78f, 0.18f, 0.16f), trim);
+
+        for (int side = -1; side <= 1; side += 2)
+        {
+            for (int axle = -1; axle <= 1; axle += 2)
+            {
+                var wheel = CarPart("tire", PrimitiveType.Cylinder,
+                    new Vector3(side * 0.91f, 0.48f, axle * 1.32f),
+                    new Vector3(0.58f, 0.17f, 0.58f), rubber);
+                wheel.transform.rotation = Quaternion.Euler(0f, 0f, 90f);
+                var hub = CarPart("wheel alloy", PrimitiveType.Cylinder,
+                    new Vector3(side * 1.02f, 0.48f, axle * 1.32f),
+                    new Vector3(0.30f, 0.18f, 0.30f), new Color(0.55f, 0.57f, 0.56f));
+                hub.transform.rotation = Quaternion.Euler(0f, 0f, 90f);
+            }
+            CarPart("side mirror", PrimitiveType.Cube, new Vector3(side * 0.98f, 1.38f, -0.82f),
+                new Vector3(0.22f, 0.16f, 0.25f), pearlWhite);
+            CarPart("front headlamp", PrimitiveType.Cube, new Vector3(side * 0.62f, 0.91f, -2.13f),
+                new Vector3(0.34f, 0.20f, 0.06f), new Color(0.93f, 0.91f, 0.72f));
+            CarPart("rear lamp", PrimitiveType.Cube, new Vector3(side * 0.66f, 0.92f, 2.13f),
+                new Vector3(0.28f, 0.38f, 0.06f), new Color(0.62f, 0.08f, 0.055f));
+        }
+
+        // پلاک ساده و بدون شماره ساختگی.
+        CarPart("front license plate", PrimitiveType.Cube, new Vector3(0f, 0.60f, -2.17f),
+            new Vector3(0.42f, 0.12f, 0.025f), new Color(0.82f, 0.84f, 0.82f));
     }
 
     private static void BuildPlayer()
