@@ -264,12 +264,44 @@ func _build_farm() -> void:
 	_box(self, Vector3(0.12, 2.2, 1.0), Vector3(-90.92, 1.15, 34), mats["metal"], "Worker_Room_Metal_Door")
 	_box(self, Vector3(0.10, 0.72, 1.0), Vector3(-90.84, 2.55, 34), mats["glass"], "Door_Upper_Glass")
 	_box(self, Vector3(2.4, 1.55, 0.12), Vector3(-96, 2.15, 31.92), mats["glass"], "Pool_Facing_Window")
-	# White SUV blockout parked in front of the room.
-	_box(self, Vector3(2.2, 1.25, 4.2), Vector3(-84, 0.92, 27), mats["white"], "White_MVM_X22_Pro_IE")
-	_box(self, Vector3(1.95, 0.95, 1.9), Vector3(-84, 1.95, 27), mats["glass"], "SUV_Glass_Cabin")
-	for x in [-85.0, -83.0]:
-		for z in [25.7, 28.4]:
-			_sphere(self, Vector3(0.68, 0.68, 0.34), Vector3(x, 0.48, z), mats["dark"], "SUV_Wheel")
+	# Controllable white MVM X22 Pro IE; driving starts when the player enters it.
+	var vehicle := CharacterBody3D.new()
+	vehicle.name = "MVM_X22_Pro_IE_Player_Vehicle"
+	vehicle.position = Vector3(-84, 0.65, 27)
+	vehicle.set_script(load("res://scripts/vehicle_controller.gd"))
+	add_child(vehicle)
+	var collision := CollisionShape3D.new()
+	var collision_shape := BoxShape3D.new()
+	collision_shape.size = Vector3(2.15, 1.35, 4.1)
+	collision.shape = collision_shape
+	vehicle.add_child(collision)
+	_box(vehicle, Vector3(2.2, 1.05, 4.2), Vector3(0, 0.15, 0), mats["white"], "MVM_Body")
+	_box(vehicle, Vector3(1.82, 0.92, 1.95), Vector3(0, 1.05, -0.18), mats["glass"], "MVM_Glass_Cabin")
+	_box(vehicle, Vector3(1.95, 0.18, 0.55), Vector3(0, 0.42, -1.92), mats["dark"], "MVM_Front_Grille")
+	_box(vehicle, Vector3(0.62, 0.16, 0.18), Vector3(-0.65, 0.65, -2.13), mats["white"], "MVM_Left_LED")
+	_box(vehicle, Vector3(0.62, 0.16, 0.18), Vector3(0.65, 0.65, -2.13), mats["white"], "MVM_Right_LED")
+	_box(vehicle, Vector3(2.12, 0.22, 0.48), Vector3(0, -0.25, -1.95), mats["dark"], "MVM_Front_Bumper")
+	_box(vehicle, Vector3(2.12, 0.20, 0.42), Vector3(0, -0.25, 1.95), mats["dark"], "MVM_Rear_Bumper")
+	_box(vehicle, Vector3(2.28, 0.16, 4.25), Vector3(0, 1.63, 0.02), mats["dark"], "MVM_Roof_Rack")
+	for x in [-1.0, 1.0]:
+		for z in [-1.38, 1.38]:
+			var wheel := _sphere(vehicle, Vector3(0.72, 0.72, 0.34), Vector3(x, -0.30, z), mats["dark"], "MVM_Wheel")
+			wheel.rotation.z = PI / 2.0
+			_sphere(vehicle, Vector3(0.36, 0.36, 0.18), Vector3(x * 1.08, -0.30, z), mats["metal"], "MVM_Alloy_Rim")
+	# A chase camera and a cabin camera are activated by entering the vehicle.
+	var chase_camera := Camera3D.new()
+	chase_camera.name = "Chase_Camera"
+	chase_camera.position = Vector3(0, 4.0, 8.5)
+	chase_camera.rotation_degrees = Vector3(-14, 180, 0)
+	chase_camera.current = false
+	vehicle.add_child(chase_camera)
+	var cabin_camera := Camera3D.new()
+	cabin_camera.name = "Cabin_Camera"
+	cabin_camera.position = Vector3(0, 1.42, -0.42)
+	cabin_camera.rotation_degrees = Vector3(-2, 0, 0)
+	cabin_camera.fov = 78
+	cabin_camera.current = false
+	vehicle.add_child(cabin_camera)
 
 
 func _build_farm_details() -> void:
