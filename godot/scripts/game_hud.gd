@@ -24,6 +24,10 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		if event.keycode == KEY_H:
 			harvested_flowers += 1
 			_update_hud()
+		elif event.keycode == KEY_I:
+			get_tree().change_scene_to_file("res://scenes/worker_room_interior.tscn")
+		elif event.keycode == KEY_ESCAPE:
+			get_tree().change_scene_to_file("res://scenes/main.tscn")
 
 func _update_hud() -> void:
 	if label == null:

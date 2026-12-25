@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/worker_room_interior.gd" id="1_room"]
+[ext_resource type="Script" path="res://scripts/game_hud.gd" id="2_hud"]
+
+[node name="WorkerRoomInterior" type="Node3D"]
+script = ExtResource("1_room")
+
+[node name="GameHUD" type="CanvasLayer" parent="."]
+script = ExtResource("2_hud")
