@@ -106,35 +106,39 @@ public static class FarmBootstrap
         Make("Pond bed • 20m x 50m", PrimitiveType.Cube, new Vector3(20, -5.75f, 20), new Vector3(22, 0.5f, 52), bank);
         Make("Pond west bank", PrimitiveType.Cube, new Vector3(9, -3f, 20), new Vector3(1f, 6f, 52f), bank);
         Make("Pond east bank", PrimitiveType.Cube, new Vector3(31, -3f, 20), new Vector3(1f, 6f, 52f), bank);
-        Make("Pond north bank", PrimitiveType.Cube, new Vector3(20, -3f, -6), new Vector3(22f, 6f, 1f), bank);
-        Make("Pond south bank", PrimitiveType.Cube, new Vector3(20, -3f, 46), new Vector3(22f, 6f, 1f), bank);
+        Make("Pond south bank", PrimitiveType.Cube, new Vector3(20, -3f, -6), new Vector3(22f, 6f, 1f), bank);
+        Make("Pond north bank", PrimitiveType.Cube, new Vector3(20, -3f, 46), new Vector3(22f, 6f, 1f), bank);
         var water = Make("Pond water", PrimitiveType.Cube, new Vector3(20, -0.25f, 20), new Vector3(20, 0.12f, 50), new Color(0.10f, 0.39f, 0.49f));
         var waterMaterial = water.GetComponent<Renderer>().material;
         if (waterMaterial.HasProperty("_Smoothness")) waterMaterial.SetFloat("_Smoothness", 0.88f);
 
-        // فنس فلزی دور تا دور استخر؛ دروازه دسترسی در ضلع شمالی.
+        // فنس فلزی دور تا دور استخر؛ ورودی آب از ضلع جنوبی و دروازه دسترسی در ضلع شمالی.
         for (int x = 9; x <= 31; x += 2)
         {
             if (x < 18 || x > 22)
-                Make("Pond fence post north", PrimitiveType.Cube, new Vector3(x, 0.85f, -6), new Vector3(0.10f, 1.7f, 0.10f), fence);
-            Make("Pond fence post south", PrimitiveType.Cube, new Vector3(x, 0.85f, 46), new Vector3(0.10f, 1.7f, 0.10f), fence);
+                Make("Pond fence post south", PrimitiveType.Cube, new Vector3(x, 0.85f, -6), new Vector3(0.10f, 1.7f, 0.10f), fence);
+            if (x < 18 || x > 22)
+                Make("Pond fence post north", PrimitiveType.Cube, new Vector3(x, 0.85f, 46), new Vector3(0.10f, 1.7f, 0.10f), fence);
+            Make("Pond fence post north", PrimitiveType.Cube, new Vector3(x, 0.85f, 46), new Vector3(0.10f, 1.7f, 0.10f), fence);
         }
         for (int z = -4; z <= 44; z += 2)
         {
             Make("Pond fence post west", PrimitiveType.Cube, new Vector3(9, 0.85f, z), new Vector3(0.10f, 1.7f, 0.10f), fence);
             Make("Pond fence post east", PrimitiveType.Cube, new Vector3(31, 0.85f, z), new Vector3(0.10f, 1.7f, 0.10f), fence);
         }
-        Make("Pond fence north rail left", PrimitiveType.Cube, new Vector3(13.75f, 0.55f, -6), new Vector3(9.5f, 0.07f, 0.07f), fence);
-        Make("Pond fence north rail right", PrimitiveType.Cube, new Vector3(26.25f, 0.55f, -6), new Vector3(9.5f, 0.07f, 0.07f), fence);
-        Make("Pond fence north upper left", PrimitiveType.Cube, new Vector3(13.75f, 1.35f, -6), new Vector3(9.5f, 0.07f, 0.07f), fence);
-        Make("Pond fence north upper right", PrimitiveType.Cube, new Vector3(26.25f, 1.35f, -6), new Vector3(9.5f, 0.07f, 0.07f), fence);
-        Make("Pond fence south lower", PrimitiveType.Cube, new Vector3(20, 0.55f, 46), new Vector3(22f, 0.07f, 0.07f), fence);
-        Make("Pond fence south upper", PrimitiveType.Cube, new Vector3(20, 1.35f, 46), new Vector3(22f, 0.07f, 0.07f), fence);
+        Make("Pond fence south rail left", PrimitiveType.Cube, new Vector3(13.75f, 0.55f, -6), new Vector3(9.5f, 0.07f, 0.07f), fence);
+        Make("Pond fence south rail right", PrimitiveType.Cube, new Vector3(26.25f, 0.55f, -6), new Vector3(9.5f, 0.07f, 0.07f), fence);
+        Make("Pond fence south upper left", PrimitiveType.Cube, new Vector3(13.75f, 1.35f, -6), new Vector3(9.5f, 0.07f, 0.07f), fence);
+        Make("Pond fence south upper right", PrimitiveType.Cube, new Vector3(26.25f, 1.35f, -6), new Vector3(9.5f, 0.07f, 0.07f), fence);
+        Make("Pond fence north lower left", PrimitiveType.Cube, new Vector3(13.75f, 0.55f, 46), new Vector3(9.5f, 0.07f, 0.07f), fence);
+        Make("Pond fence north lower right", PrimitiveType.Cube, new Vector3(26.25f, 0.55f, 46), new Vector3(9.5f, 0.07f, 0.07f), fence);
+        Make("Pond fence north upper left", PrimitiveType.Cube, new Vector3(13.75f, 1.35f, 46), new Vector3(9.5f, 0.07f, 0.07f), fence);
+        Make("Pond fence north upper right", PrimitiveType.Cube, new Vector3(26.25f, 1.35f, 46), new Vector3(9.5f, 0.07f, 0.07f), fence);
         Make("Pond fence west lower", PrimitiveType.Cube, new Vector3(9, 0.55f, 20), new Vector3(0.07f, 0.07f, 52f), fence);
         Make("Pond fence west upper", PrimitiveType.Cube, new Vector3(9, 1.35f, 20), new Vector3(0.07f, 0.07f, 52f), fence);
         Make("Pond fence east lower", PrimitiveType.Cube, new Vector3(31, 0.55f, 20), new Vector3(0.07f, 0.07f, 52f), fence);
         Make("Pond fence east upper", PrimitiveType.Cube, new Vector3(31, 1.35f, 20), new Vector3(0.07f, 0.07f, 52f), fence);
-        var gate = Make("Pond access gate", PrimitiveType.Cube, new Vector3(18.75f, 0.85f, -6), new Vector3(2.5f, 1.6f, 0.10f), fence);
+        var gate = Make("Pond access gate • north side", PrimitiveType.Cube, new Vector3(18.75f, 0.85f, 46), new Vector3(2.5f, 1.6f, 0.10f), fence);
         gate.AddComponent<FarmInteraction>();
 
         for (int i = 0; i < 9; i++)
@@ -144,8 +148,8 @@ public static class FarmBootstrap
         }
         for (int x = 9; x <= 31; x += 2)
         {
-            Make("Pond edge stone", PrimitiveType.Cube, new Vector3(x, 0.05f, -6), new Vector3(1.7f, 0.25f, 0.6f), new Color(0.48f, 0.45f, 0.38f));
-            Make("Pond edge stone", PrimitiveType.Cube, new Vector3(x, 0.05f, 46), new Vector3(1.7f, 0.25f, 0.6f), new Color(0.48f, 0.45f, 0.38f));
+            Make("Pond edge stone • south", PrimitiveType.Cube, new Vector3(x, 0.05f, -6), new Vector3(1.7f, 0.25f, 0.6f), new Color(0.48f, 0.45f, 0.38f));
+            Make("Pond edge stone • north", PrimitiveType.Cube, new Vector3(x, 0.05f, 46), new Vector3(1.7f, 0.25f, 0.6f), new Color(0.48f, 0.45f, 0.38f));
         }
 
         // ماهی‌های آزاد رودخانه‌ای در عمق‌های متفاوت؛ حرکت آرام و حلقه‌ای در محدوده استخر.
@@ -183,7 +187,7 @@ public static class FarmBootstrap
         var bank = new Color(0.46f, 0.38f, 0.27f);
         var water = new Color(0.16f, 0.43f, 0.49f);
 
-        // جاده خاکی دسترسی در ضلع جنوبی زمین، با امتداد شرقی-غربی.
+        // جاده خاکی در جنوب زمین، امتداد شرقی-غربی؛ کانال از کنار جاده به شمال می‌رود.
         Make("South dirt access road • east-west", PrimitiveType.Cube,
             new Vector3(0, -0.02f, -39), new Vector3(100, 0.12f, 5), earth);
 
@@ -242,8 +246,9 @@ public static class FarmBootstrap
 
     private static void BuildWorkerRoom()
     {
-        // اتاق ۱۰×۴ متر در شمال استخر؛ پنجره جنوبی رو به آب است.
-        var offset = new Vector3(33f, 0f, -11f);
+        // اتاق ۱۰×۴ متر در شمال‌غربی استخر؛ درِ فلزی در شرق و پنجره جنوبی رو به آب.
+        // مرکز اتاق در غرب (x کمتر از 9) و شمال (z بیشتر از 46) است.
+        var offset = new Vector3(15f, 0f, 53f);
         GameObject RoomMake(string n, PrimitiveType t, Vector3 p, Vector3 s, Color col)
             => Make(n, t, p + offset, s, col);
 
@@ -296,7 +301,7 @@ public static class FarmBootstrap
     private static void BuildPlayer()
     {
         var player = new GameObject("First Person Farmer");
-        player.transform.position = new Vector3(28f, 1.2f, -12f);
+        player.transform.position = new Vector3(0f, 1.2f, -30f);
         player.transform.rotation = Quaternion.Euler(0f, -90f, 0f);
         var cc = player.AddComponent<CharacterController>();
         cc.height = 1.8f;
