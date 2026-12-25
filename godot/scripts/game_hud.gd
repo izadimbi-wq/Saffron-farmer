@@ -17,8 +17,6 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	game_minutes += delta
-	if game_minutes >= 24.0 * 60.0:
-		game_minutes = fmod(game_minutes, 24.0 * 60.0)
 	_update_hud()
 
 func _unhandled_key_input(event: InputEvent) -> void:
