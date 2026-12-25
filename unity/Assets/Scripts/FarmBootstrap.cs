@@ -14,7 +14,7 @@ public static class FarmBootstrap
         RenderSettings.ambientMode = AmbientMode.Flat;
         RenderSettings.ambientLight = new Color(0.66f, 0.65f, 0.56f);
         RenderSettings.fog = true;
-        RenderSettings.fogColor = new Color(0.69f, 0.70f, 0.61f);
+        RenderSettings.fogColor = new Color(0.73f, 0.66f, 0.53f);
         RenderSettings.fogDensity = 0.0035f;
         RenderSettings.ambientIntensity = 1.05f;
 
@@ -30,6 +30,7 @@ public static class FarmBootstrap
         BuildPond();
         BuildCanalAndRoad();
         BuildArrivalRouteAndVillage();
+        BuildDryRadkanLandscape();
         BuildField();
         BuildFence();
         BuildWorkerRoom();
@@ -291,6 +292,79 @@ public static class FarmBootstrap
         signTextObject.transform.localScale = new Vector3(1f, 1f, 1f);
         Make("Farm inner track • bridge to worker room", PrimitiveType.Cube,
             new Vector3(15f, 0.015f, 5f), new Vector3(3.2f, 0.13f, 82f), new Color(0.43f, 0.34f, 0.23f));
+    }
+
+    private static void BuildDryRadkanLandscape()
+    {
+        // پیرامون رادکان خشک و نیمه‌بیابانی است؛ سبزینگی فقط در باغ‌ها و چند درخت پراکنده دیده می‌شود.
+        var drySoil = new Color(0.57f, 0.46f, 0.33f);
+        var paleSoil = new Color(0.68f, 0.57f, 0.42f);
+        var scrub = new Color(0.39f, 0.34f, 0.22f);
+        var trunk = new Color(0.30f, 0.21f, 0.13f);
+        var mutedCanopy = new Color(0.31f, 0.35f, 0.20f);
+
+        // بافت خاک خشک و شن‌ریزه در حاشیه مسیر؛ بدون چمن‌زار یا پوشش سبز پیوسته.
+        Vector3[] bareGround =
+        {
+            new Vector3(-38f, -0.035f, -42f), new Vector3(34f, -0.035f, -42f),
+            new Vector3(-32f, -0.035f, -20f), new Vector3(36f, -0.035f, -16f),
+            new Vector3(34f, -0.035f, 12f), new Vector3(-42f, -0.035f, 5f)
+        };
+        for (int i = 0; i < bareGround.Length; i++)
+        {
+            var patch = Make("Dry bare earth patch " + i, PrimitiveType.Cube,
+                bareGround[i], new Vector3(19f, 0.035f, 15f), (i % 2 == 0) ? drySoil : paleSoil);
+        }
+
+        // بوته‌های کوتاه و تنک بیابانی در فاصله از جاده.
+        Vector3[] scrubPositions =
+        {
+            new Vector3(-31f, 0f, -47f), new Vector3(-35f, 0f, -25f),
+            new Vector3(32f, 0f, -29f), new Vector3(39f, 0f, -5f),
+            new Vector3(-39f, 0f, 17f), new Vector3(34f, 0f, 31f),
+            new Vector3(-31f, 0f, 43f), new Vector3(39f, 0f, 54f),
+            new Vector3(-44f, 0f, 59f), new Vector3(27f, 0f, 66f)
+        };
+        for (int i = 0; i < scrubPositions.Length; i++)
+        {
+            var bush = Make("Sparse dry desert shrub " + i, PrimitiveType.Sphere,
+                scrubPositions[i] + new Vector3(0f, 0.20f, 0f),
+                new Vector3(0.65f, 0.32f, 0.72f), scrub);
+        }
+
+        // چند درخت پراکنده و دو لکه کوچک باغی؛ تاج‌ها کم‌حجم و سبز زیتونی کم‌رنگ هستند.
+        Vector3[] treePositions =
+        {
+            new Vector3(-29f, 0f, -30f), new Vector3(-8f, 0f, -29f),
+            new Vector3(9f, 0f, -31f), new Vector3(31f, 0f, 4f),
+            new Vector3(-40f, 0f, 37f), new Vector3(35f, 0f, 61f)
+        };
+        for (int i = 0; i < treePositions.Length; i++)
+        {
+            Make("Scattered Radkan tree trunk " + i, PrimitiveType.Cylinder,
+                treePositions[i] + new Vector3(0f, 1.15f, 0f),
+                new Vector3(0.20f, 1.15f, 0.20f), trunk);
+            Make("Scattered Radkan tree canopy " + i, PrimitiveType.Sphere,
+                treePositions[i] + new Vector3(0f, 2.45f, 0f),
+                new Vector3(1.35f, 0.95f, 1.25f), mutedCanopy);
+        }
+
+        // باغ‌های کوچک و محدود در حاشیه روستا؛ ردیف‌های درخت با فاصله زیاد.
+        Vector3[] orchardTrees =
+        {
+            new Vector3(-21f, 0f, -24f), new Vector3(-16f, 0f, -24f),
+            new Vector3(-11f, 0f, -24f), new Vector3(-21f, 0f, -18f),
+            new Vector3(-16f, 0f, -18f), new Vector3(-11f, 0f, -18f)
+        };
+        for (int i = 0; i < orchardTrees.Length; i++)
+        {
+            Make("Radkan orchard tree trunk " + i, PrimitiveType.Cylinder,
+                orchardTrees[i] + new Vector3(0f, 1.0f, 0f),
+                new Vector3(0.16f, 1.0f, 0.16f), trunk);
+            Make("Radkan orchard tree canopy " + i, PrimitiveType.Sphere,
+                orchardTrees[i] + new Vector3(0f, 2.15f, 0f),
+                new Vector3(1.05f, 0.78f, 1.0f), mutedCanopy);
+        }
     }
 
     private static Color earthColor() => new Color(0.43f, 0.34f, 0.23f);
