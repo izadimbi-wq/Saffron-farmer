@@ -5,16 +5,21 @@ public class FarmInteraction : MonoBehaviour
     private bool active;
     private Renderer targetRenderer;
     private Color originalColor;
+    private Quaternion originalRotation;
+    private bool isDoor;
 
     private void Awake()
     {
         targetRenderer = GetComponent<Renderer>();
         if (targetRenderer) originalColor = targetRenderer.material.color;
+        originalRotation = transform.localRotation;
+        isDoor = gameObject.name.ToLowerInvariant().Contains("door");
     }
 
     public void Toggle()
     {
         active = !active;
+        if (isDoor) transform.localRotation = originalRotation * Quaternion.Euler(0f, active ? 90f : 0f, 0f);
         if (targetRenderer) targetRenderer.material.color = active ? new Color(0.25f, 0.65f, 0.75f) : originalColor;
     }
 
