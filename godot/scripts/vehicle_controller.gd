@@ -1,0 +1,57 @@
+extends CharacterBody3D
+
+@export var forward_speed: float = 13.0
+@export var reverse_speed: float = 5.0
+@export var acceleration: float = 8.0
+@export var steering_rate: float = 1.45
+
+var driving_enabled := false
+var camera_mode := 0 # 0: chase, 1: cabin
+var current_speed := 0.0
+@onready var chase_camera: Camera3D = $Chase_Camera
+@onready var cabin_camera: Camera3D = $Cabin_Camera
+
+func _ready() -> void:
+	chase_camera.current = false
+	cabin_camera.current = false
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_E:
+			driving_enabled = not driving_enabled
+			if driving_enabled:
+				_set_camera()
+			else:
+				chase_camera.current = false
+				cabin_camera.current = false
+				get_viewport().get_camera_3d().current = true
+		elif event.keycode == KEY_C and driving_enabled:
+			camera_mode = 1 - camera_mode
+			_set_camera()
+
+func _physics_process(delta: float) -> void:
+	if not driving_enabled:
+		velocity = Vector3.ZERO
+		return
+	var throttle := 0.0
+	if Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP):
+		throttle += 1.0
+	if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN):
+		throttle -= 1.0
+	var target_speed := forward_speed if throttle > 0.0 else -reverse_speed
+	if is_zero_approx(throttle):
+		target_speed = 0.0
+	current_speed = move_toward(current_speed, target_speed * absf(throttle), acceleration * delta)
+	var steer := 0.0
+	if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT):
+		steer += 1.0
+	if Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT):
+		steer -= 1.0
+	if absf(current_speed) > 0.15:
+		rotate_y(steer * steering_rate * delta * signf(current_speed))
+	velocity = -global_transform.basis.z * current_speed
+	move_and_slide()
+
+func _set_camera() -> void:
+	chase_camera.current = camera_mode == 0
+	cabin_camera.current = camera_mode == 1
