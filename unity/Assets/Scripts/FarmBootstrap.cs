@@ -29,6 +29,7 @@ public static class FarmBootstrap
         ApplySurface(ground, new Color(0.25f, 0.18f, 0.11f), new Color(0.62f, 0.47f, 0.30f), 41, new Vector2(18, 18));
         BuildPond();
         BuildCanalAndRoad();
+        BuildArrivalRouteAndVillage();
         BuildField();
         BuildFence();
         BuildWorkerRoom();
@@ -235,6 +236,44 @@ public static class FarmBootstrap
             new Vector3(20, 0.48f, -8), new Vector3(1.1f, 1.0f, 0.18f), new Color(0.25f, 0.22f, 0.17f)).AddComponent<FarmInteraction>();
     }
 
+    private static void BuildArrivalRouteAndVillage()
+    {
+        // مسیر نمایشی ورود از جاده اصلی، روستا، جاده خاکی و پل کانال تا اتاقک.
+        var asphalt = new Color(0.20f, 0.21f, 0.20f);
+        var villageWall = new Color(0.62f, 0.53f, 0.40f);
+        var roof = new Color(0.25f, 0.22f, 0.18f);
+        Make("Chenarān–Quchan main road • cinematic approach", PrimitiveType.Cube,
+            new Vector3(-18f, -0.02f, -48f), new Vector3(100f, 0.16f, 4.5f), asphalt);
+        Make("Radkan village road", PrimitiveType.Cube,
+            new Vector3(-8f, -0.01f, -42.5f), new Vector3(34f, 0.14f, 3.6f), earthColor());
+        // چند حجم ساده برای ایجاد حس عبور از روستا؛ بعداً با عکس‌های واقعی جایگزین می‌شوند.
+        Vector3[] homes =
+        {
+            new Vector3(-24f, 0f, -35f), new Vector3(-15f, 0f, -34f),
+            new Vector3(-4f, 0f, -35f), new Vector3(5f, 0f, -34f)
+        };
+        for (int i = 0; i < homes.Length; i++)
+        {
+            var house = Make("Radkan village house " + (i + 1), PrimitiveType.Cube,
+                homes[i] + new Vector3(0f, 1.35f, 0f), new Vector3(5.5f, 2.7f, 4.8f), villageWall);
+            Make("Radkan village roof " + (i + 1), PrimitiveType.Cube,
+                homes[i] + new Vector3(0f, 2.85f, 0f), new Vector3(5.9f, 0.3f, 5.2f), roof);
+        }
+        // جاده خاکی از روستا به سمت زمین و پل کوچک روی کانال.
+        Make("Farm dirt track • village to bridge", PrimitiveType.Cube,
+            new Vector3(14f, 0.01f, -41f), new Vector3(22f, 0.16f, 3.4f), new Color(0.43f, 0.34f, 0.23f));
+        Make("Canal crossing bridge deck", PrimitiveType.Cube,
+            new Vector3(20f, 0.22f, -37.2f), new Vector3(4.0f, 0.42f, 3.2f), new Color(0.48f, 0.46f, 0.40f));
+        Make("Bridge side parapet west", PrimitiveType.Cube,
+            new Vector3(18.15f, 0.72f, -37.2f), new Vector3(0.18f, 0.72f, 3.2f), new Color(0.38f, 0.38f, 0.34f));
+        Make("Bridge side parapet east", PrimitiveType.Cube,
+            new Vector3(21.85f, 0.72f, -37.2f), new Vector3(0.18f, 0.72f, 3.2f), new Color(0.38f, 0.38f, 0.34f));
+        Make("Farm inner track • bridge to worker room", PrimitiveType.Cube,
+            new Vector3(15f, 0.015f, 5f), new Vector3(3.2f, 0.13f, 82f), new Color(0.43f, 0.34f, 0.23f));
+    }
+
+    private static Color earthColor() => new Color(0.43f, 0.34f, 0.23f);
+
     private static void BuildField()
     {
         var field = Make("Saffron field", PrimitiveType.Cube, new Vector3(-23, -0.08f, 23), new Vector3(28, 0.2f, 42), Color.white);
@@ -381,10 +420,12 @@ public static class FarmBootstrap
         Color trim = new Color(0.18f, 0.19f, 0.18f);
 
         Quaternion carFacing = Quaternion.Euler(0f, 90f, 0f);
+        var vehicleRoot = new GameObject("MVM X22 Pro IE • vehicle");
+        vehicleRoot.transform.SetPositionAndRotation(center, carFacing);
         GameObject CarPart(string name, PrimitiveType type, Vector3 local, Vector3 scale, Color color)
         {
             var part = Make("MVM X22 Pro IE • " + name, type, center + carFacing * local, scale, color);
-            part.transform.rotation = carFacing * part.transform.rotation;
+            part.transform.SetParent(vehicleRoot.transform, true);
             return part;
         }
 
@@ -467,5 +508,7 @@ public static class FarmBootstrap
         camera.tag = "MainCamera";
         cameraRoot.AddComponent<AudioListener>();
         player.AddComponent<FirstPersonTouchController>().SetCamera(cameraRoot.transform);
+        var arrival = player.AddComponent<FarmArrivalIntro>();
+        arrival.Configure(vehicleRoot.transform, cameraRoot.transform);
     }
 }
