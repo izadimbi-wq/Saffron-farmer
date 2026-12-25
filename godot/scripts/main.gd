@@ -147,19 +147,19 @@ func _build_village() -> void:
 			_box(self, Vector3(0.85, 0.12, 0.32), Vector3(lamp_x, 5.15, lamp_z), mats["metal"], "Village_Lamp_Arm")
 			_sphere(self, Vector3(0.42, 0.24, 0.38), Vector3(lamp_x, 5.02, lamp_z), mats["gold"], "Village_Lamp_Light")
 	# Traditional Radkan ice-cream shop just beyond the main square, on the left.
-	# A visible storefront sign and a small outdoor seating terrace make it a village landmark.
-	_box(self, Vector3(3.2, 0.62, 0.18), Vector3(-14.5, 4.35, -121.72), mats["red"], "Radkan_Traditional_IceCream_Sign")
-	_box(self, Vector3(2.85, 0.12, 0.12), Vector3(-14.5, 4.68, -121.84), mats["gold"], "IceCream_Sign_Trim")
-	# Outdoor tables and chairs in front of the shop, kept clear of the street lane.
+	# Place the sign outside the generic shop sign so it remains visible from the street.
+	_box(self, Vector3(3.8, 0.72, 0.22), Vector3(-14.5, 4.35, -122.05), mats["red"], "Radkan_Traditional_IceCream_Sign")
+	_box(self, Vector3(3.5, 0.10, 0.12), Vector3(-14.5, 4.75, -122.12), mats["gold"], "IceCream_Sign_Trim")
+	# Outdoor seating is positioned on the street-facing side of the storefront.
 	for table_index in range(3):
 		var table_x: float = -10.8 - float(table_index) * 2.25
-		var table_z: float = -111.5
-		_cylinder(self, 0.62, 0.14, Vector3(table_x, 0.92, table_z), mats["wood"], "IceCream_Cafe_Table")
-		_cylinder(self, 0.10, 0.9, Vector3(table_x, 0.46, table_z), mats["metal"], "IceCream_Table_Pedestal")
+		var table_z: float = -126.0
+		_cylinder(self, 0.68, 0.16, Vector3(table_x, 0.96, table_z), mats["wood"], "IceCream_Cafe_Table")
+		_cylinder(self, 0.10, 0.92, Vector3(table_x, 0.48, table_z), mats["metal"], "IceCream_Table_Pedestal")
 		for chair_offset: float in [-0.95, 0.95]:
 			var chair_x: float = table_x + chair_offset
-			_box(self, Vector3(0.72, 0.14, 0.72), Vector3(chair_x, 0.48, table_z + 1.05), mats["blue"], "IceCream_Cafe_Chair_Seat")
-			_box(self, Vector3(0.72, 0.72, 0.14), Vector3(chair_x, 0.82, table_z + 1.36), mats["blue"], "IceCream_Cafe_Chair_Back")
+			_box(self, Vector3(0.72, 0.14, 0.72), Vector3(chair_x, 0.50, table_z + 0.95), mats["blue"], "IceCream_Cafe_Chair_Seat")
+			_box(self, Vector3(0.72, 0.72, 0.14), Vector3(chair_x, 0.84, table_z + 1.26), mats["blue"], "IceCream_Cafe_Chair_Back")
 	# Small roundabout and Radkan astronomical tower landmark.
 	_cylinder(self, 5.0, 0.18, Vector3(0, 0.12, -132), mats["stone"], "Village_Roundabout")
 	_cylinder(self, 1.15, 5.0, Vector3(0, 2.7, -132), mats["plaster_light"], "Radkan_Tower_Base")
