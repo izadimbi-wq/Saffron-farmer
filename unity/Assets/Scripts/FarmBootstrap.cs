@@ -31,6 +31,7 @@ public static class FarmBootstrap
         BuildPond();
         BuildCanalAndRoad();
         BuildArrivalRouteAndVillage();
+        BuildLocalShepherdFlock();
         BuildDryRadkanLandscape();
         BuildField();
         BuildFence();
@@ -324,6 +325,107 @@ public static class FarmBootstrap
         signTextObject.transform.localScale = new Vector3(1f, 1f, 1f);
         Make("Farm inner track • bridge to worker room", PrimitiveType.Cube,
             new Vector3(15f, 0.015f, 5f), new Vector3(3.2f, 0.13f, 82f), new Color(0.43f, 0.34f, 0.23f));
+    }
+
+
+    private static void BuildLocalShepherdFlock()
+    {
+        // گله محلی در حاشیه ابتدای جاده خاکی؛ مسیر عبور خودرو باز می‌ماند.
+        var wool = new Color(0.78f, 0.73f, 0.62f);
+        var woolDark = new Color(0.57f, 0.52f, 0.43f);
+        var hide = new Color(0.48f, 0.34f, 0.22f);
+        var black = new Color(0.12f, 0.11f, 0.10f);
+        var dogCoat = new Color(0.66f, 0.55f, 0.39f);
+        var cloth = new Color(0.43f, 0.31f, 0.20f);
+        var groundY = 0.08f;
+
+        // گله در سمت حاشیه‌ای جاده، نه وسط مسیر خودرو.
+        Vector3[] sheepSpots =
+        {
+            new Vector3(5.2f, groundY, -44.4f), new Vector3(6.6f, groundY, -45.1f),
+            new Vector3(8.0f, groundY, -44.3f), new Vector3(9.4f, groundY, -45.0f),
+            new Vector3(10.8f, groundY, -44.2f), new Vector3(6.0f, groundY, -46.1f),
+            new Vector3(7.5f, groundY, -46.3f), new Vector3(9.0f, groundY, -46.1f),
+            new Vector3(10.5f, groundY, -46.0f)
+        };
+        for (int i = 0; i < sheepSpots.Length; i++)
+        {
+            var root = new GameObject("Radkan local sheep " + (i + 1));
+            root.transform.position = sheepSpots[i];
+            root.transform.rotation = Quaternion.Euler(0f, (i * 37f) % 360f, 0f);
+            var coat = (i % 4 == 0) ? woolDark : wool;
+            var body = Make("Sheep wool body", PrimitiveType.Sphere, root.transform.position + new Vector3(0f, 0.48f, 0f), new Vector3(0.82f, 0.62f, 1.12f), coat);
+            body.transform.SetParent(root.transform, true);
+            var head = Make("Sheep head", PrimitiveType.Sphere, root.transform.position + new Vector3(0f, 0.53f, -0.61f), new Vector3(0.34f, 0.38f, 0.42f), hide);
+            head.transform.SetParent(root.transform, true);
+            for (int leg = 0; leg < 4; leg++)
+            {
+                float sx = (leg % 2 == 0) ? -0.24f : 0.24f;
+                float sz = (leg < 2) ? -0.34f : 0.34f;
+                var limb = Make("Sheep leg", PrimitiveType.Cylinder, root.transform.position + new Vector3(sx, 0.19f, sz), new Vector3(0.085f, 0.20f, 0.085f), hide);
+                limb.transform.SetParent(root.transform, true);
+            }
+            var ear = Make("Sheep ear", PrimitiveType.Sphere, root.transform.position + new Vector3(0.22f, 0.68f, -0.68f), new Vector3(0.20f, 0.08f, 0.13f), hide);
+            ear.transform.SetParent(root.transform, true);
+            foreach (var col in root.GetComponentsInChildren<Collider>()) col.enabled = false;
+        }
+
+        // سگ گله در کنار گوسفندان، رو به مسیر ورودی.
+        var dog = new GameObject("Radkan shepherd dog");
+        dog.transform.position = new Vector3(4.0f, groundY, -44.9f);
+        var dogBody = Make("Shepherd dog body", PrimitiveType.Capsule, dog.transform.position + new Vector3(0f, 0.38f, 0f), new Vector3(0.48f, 0.34f, 0.88f), dogCoat);
+        dogBody.transform.SetParent(dog.transform, true);
+        var dogHead = Make("Shepherd dog head", PrimitiveType.Sphere, dog.transform.position + new Vector3(0f, 0.62f, -0.48f), new Vector3(0.42f, 0.38f, 0.42f), dogCoat);
+        dogHead.transform.SetParent(dog.transform, true);
+        var dogTail = Make("Shepherd dog tail", PrimitiveType.Cylinder, dog.transform.position + new Vector3(0f, 0.58f, 0.47f), new Vector3(0.10f, 0.28f, 0.10f), dogCoat);
+        dogTail.transform.localRotation = Quaternion.Euler(45f, 0f, 0f);
+        dogTail.transform.SetParent(dog.transform, true);
+        foreach (var col in dog.GetComponentsInChildren<Collider>()) col.enabled = false;
+
+        // الاغ چوپان با گوش‌های بلند و بار کوچک روی پشت.
+        var donkey = new GameObject("Shepherd donkey");
+        donkey.transform.position = new Vector3(12.0f, groundY, -45.1f);
+        var donkeyBody = Make("Donkey body", PrimitiveType.Capsule, donkey.transform.position + new Vector3(0f, 0.70f, 0f), new Vector3(0.72f, 0.58f, 1.30f), new Color(0.48f, 0.43f, 0.36f));
+        donkeyBody.transform.SetParent(donkey.transform, true);
+        var donkeyHead = Make("Donkey head", PrimitiveType.Capsule, donkey.transform.position + new Vector3(0f, 1.03f, -0.72f), new Vector3(0.40f, 0.42f, 0.48f), new Color(0.43f, 0.38f, 0.32f));
+        donkeyHead.transform.SetParent(donkey.transform, true);
+        for (int side = -1; side <= 1; side += 2)
+        {
+            var ear = Make("Donkey long ear", PrimitiveType.Capsule, donkey.transform.position + new Vector3(side * 0.16f, 1.58f, -0.70f), new Vector3(0.12f, 0.34f, 0.13f), new Color(0.36f, 0.30f, 0.25f));
+            ear.transform.SetParent(donkey.transform, true);
+        }
+        for (int leg = 0; leg < 4; leg++)
+        {
+            float sx = (leg % 2 == 0) ? -0.23f : 0.23f;
+            float sz = (leg < 2) ? -0.40f : 0.40f;
+            var limb = Make("Donkey leg", PrimitiveType.Cylinder, donkey.transform.position + new Vector3(sx, 0.32f, sz), new Vector3(0.11f, 0.32f, 0.11f), new Color(0.36f, 0.31f, 0.27f));
+            limb.transform.SetParent(donkey.transform, true);
+        }
+        var saddle = Make("Donkey woven saddle", PrimitiveType.Cube, donkey.transform.position + new Vector3(0f, 1.12f, 0.05f), new Vector3(0.78f, 0.13f, 0.78f), new Color(0.55f, 0.25f, 0.12f));
+        saddle.transform.SetParent(donkey.transform, true);
+        foreach (var col in donkey.GetComponentsInChildren<Collider>()) col.enabled = false;
+
+        // چوپان با لباس محلی ساده، شلوار، سرپوش و چوب‌دستی.
+        var shepherd = new GameObject("Radkan local shepherd");
+        shepherd.transform.position = new Vector3(13.8f, groundY, -44.7f);
+        shepherd.transform.rotation = Quaternion.Euler(0f, 205f, 0f);
+        var torso = Make("Shepherd traditional coat", PrimitiveType.Capsule, shepherd.transform.position + new Vector3(0f, 0.93f, 0f), new Vector3(0.58f, 0.70f, 0.34f), cloth);
+        torso.transform.SetParent(shepherd.transform, true);
+        var headMan = Make("Shepherd head", PrimitiveType.Sphere, shepherd.transform.position + new Vector3(0f, 1.82f, 0f), new Vector3(0.34f, 0.40f, 0.34f), new Color(0.55f, 0.38f, 0.27f));
+        headMan.transform.SetParent(shepherd.transform, true);
+        var turban = Make("Shepherd head wrap", PrimitiveType.Sphere, shepherd.transform.position + new Vector3(0f, 2.06f, 0f), new Vector3(0.38f, 0.20f, 0.38f), new Color(0.72f, 0.68f, 0.56f));
+        turban.transform.SetParent(shepherd.transform, true);
+        for (int side = -1; side <= 1; side += 2)
+        {
+            var leg = Make("Shepherd trousers leg", PrimitiveType.Cylinder, shepherd.transform.position + new Vector3(side * 0.17f, 0.34f, 0f), new Vector3(0.15f, 0.38f, 0.16f), new Color(0.25f, 0.23f, 0.20f));
+            leg.transform.SetParent(shepherd.transform, true);
+            var arm = Make("Shepherd coat sleeve", PrimitiveType.Capsule, shepherd.transform.position + new Vector3(side * 0.39f, 1.02f, 0.02f), new Vector3(0.15f, 0.42f, 0.15f), cloth);
+            arm.transform.localRotation = Quaternion.Euler(0f, 0f, side * 18f);
+            arm.transform.SetParent(shepherd.transform, true);
+        }
+        var staff = Make("Shepherd wooden staff", PrimitiveType.Cylinder, shepherd.transform.position + new Vector3(0.56f, 0.95f, 0.05f), new Vector3(0.045f, 0.95f, 0.045f), new Color(0.28f, 0.18f, 0.10f));
+        staff.transform.SetParent(shepherd.transform, true);
+        foreach (var col in shepherd.GetComponentsInChildren<Collider>()) col.enabled = false;
     }
 
     private static void BuildDryRadkanLandscape()
