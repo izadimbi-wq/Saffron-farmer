@@ -14,6 +14,11 @@ var touch_forward := false
 var touch_reverse := false
 var touch_left := false
 var touch_right := false
+var touch_walk_forward := false
+var touch_walk_reverse := false
+var touch_walk_left := false
+var touch_walk_right := false
+var vehicle_mode := false
 var _save_clock: float = 0.0
 
 func _ready() -> void:
