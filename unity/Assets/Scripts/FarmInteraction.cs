@@ -5,7 +5,8 @@ public class FarmInteraction : MonoBehaviour
     private bool active;
     private Renderer targetRenderer;
     private Color originalColor;
-    private Quaternion originalRotation;
+    private Transform hingeRoot;
+    private Quaternion closedRotation;
     private bool isDoor;
     private bool isGate;
 
@@ -13,18 +14,36 @@ public class FarmInteraction : MonoBehaviour
     {
         targetRenderer = GetComponent<Renderer>();
         if (targetRenderer) originalColor = targetRenderer.material.color;
-        originalRotation = transform.localRotation;
+
         var objectName = gameObject.name.ToLowerInvariant();
         isDoor = objectName.Contains("door");
         isGate = objectName.Contains("gate");
+
+        if (isDoor || isGate)
+        {
+            // Create a real edge hinge instead of spinning the panel around its centre.
+            Vector3 localHinge = isDoor
+                ? new Vector3(0f, 0f, -transform.localScale.z * 0.5f)
+                : new Vector3(-transform.localScale.x * 0.5f, 0f, 0f);
+            Vector3 hingeWorldPosition = transform.TransformPoint(localHinge);
+            Quaternion panelRotation = transform.rotation;
+
+            var hinge = new GameObject(gameObject.name + " • hinge");
+            hinge.transform.SetPositionAndRotation(hingeWorldPosition, panelRotation);
+            transform.SetParent(hinge.transform, true);
+
+            hingeRoot = hinge.transform;
+            closedRotation = hingeRoot.rotation;
+        }
     }
 
     public void Toggle()
     {
         active = !active;
-        if (isDoor) transform.localRotation = originalRotation * Quaternion.Euler(0f, active ? 90f : 0f, 0f);
-        if (isGate) transform.localRotation = originalRotation * Quaternion.Euler(0f, active ? 90f : 0f, 0f);
-        if (targetRenderer) targetRenderer.material.color = active ? new Color(0.25f, 0.65f, 0.75f) : originalColor;
+        if (hingeRoot)
+            hingeRoot.rotation = closedRotation * Quaternion.Euler(0f, active ? 90f : 0f, 0f);
+        if (targetRenderer)
+            targetRenderer.material.color = active ? new Color(0.25f, 0.65f, 0.75f) : originalColor;
     }
 
     private void OnGUI()
