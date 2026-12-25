@@ -10,6 +10,10 @@ const WATER_FLOW_M3_PER_SECOND: float = 0.0127
 var game_minutes: float = 6.0 * 60.0
 var harvested_flowers: int = 0
 var pool_water_volume_m3: float = 0.0
+var touch_forward := false
+var touch_reverse := false
+var touch_left := false
+var touch_right := false
 var _save_clock: float = 0.0
 
 func _ready() -> void:
