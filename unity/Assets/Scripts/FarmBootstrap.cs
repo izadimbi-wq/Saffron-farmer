@@ -103,46 +103,48 @@ public static class FarmBootstrap
 
     private static void BuildWorkerRoom()
     {
-        // پلان موقت ۱۰×۴ متر؛ ورودی فلزی در ضلع شرقی و پنجره رو به استخر در ضلع جنوبی.
-        // تقسیم‌بندی داخلی تا دریافت عکس و نقشه واقعی، قابل تنظیم باقی می‌ماند.
-        var offset = new Vector3(33f, 0f, -11f); // اتاق کنار ضلع شمالی استخر؛ پنجره جنوبی رو به آب\n        GameObject RoomMake(string n, PrimitiveType t, Vector3 p, Vector3 s, Color col) => Make(n, t, p + offset, s, col);\n        var wall = new Color(0.31f, 0.29f, 0.25f);
+        // اتاق ۱۰×۴ متر در شمال استخر؛ پنجره جنوبی رو به آب است.
+        var offset = new Vector3(33f, 0f, -11f);
+        GameObject RoomMake(string n, PrimitiveType t, Vector3 p, Vector3 s, Color col)
+            => Make(n, t, p + offset, s, col);
+
+        var wall = new Color(0.31f, 0.29f, 0.25f);
         var mud = new Color(0.62f, 0.49f, 0.33f);
         var darkMetal = new Color(0.12f, 0.14f, 0.15f);
         var glass = new Color(0.34f, 0.61f, 0.68f);
 
         RoomMake("Earthen floor • 10m x 4m", PrimitiveType.Cube, new Vector3(-13, 0.08f, -1), new Vector3(9.7f, 0.16f, 3.7f), mud);
-        // پیرامون اتاق؛ بازشوی در در دیوار شرقی حفظ می‌شود.
-        Make("North wall • earthen plaster", PrimitiveType.Cube, new Vector3(-13, 1.5f, -3), new Vector3(10, 3, 0.2f), wall);
-        Make("West wall • earthen plaster", PrimitiveType.Cube, new Vector3(-18, 1.5f, -1), new Vector3(0.2f, 3, 4), wall);
-        Make("South wall left", PrimitiveType.Cube, new Vector3(-15.9f, 1.5f, 1), new Vector3(4.2f, 3, 0.2f), wall);
-        Make("South wall right", PrimitiveType.Cube, new Vector3(-9.2f, 1.5f, 1), new Vector3(2.4f, 3, 0.2f), wall);
-        Make("East wall north pier", PrimitiveType.Cube, new Vector3(-8, 1.5f, -2.45f), new Vector3(0.2f, 3, 1.1f), wall);
-        Make("East wall south pier", PrimitiveType.Cube, new Vector3(-8, 1.5f, 0.45f), new Vector3(0.2f, 3, 1.1f), wall);
-        Make("East wall lintel", PrimitiveType.Cube, new Vector3(-8, 2.85f, -1), new Vector3(0.2f, 0.3f, 1.6f), wall);
+        RoomMake("North wall • earthen plaster", PrimitiveType.Cube, new Vector3(-13, 1.5f, -3), new Vector3(10, 3, 0.2f), wall);
+        RoomMake("West wall • earthen plaster", PrimitiveType.Cube, new Vector3(-18, 1.5f, -1), new Vector3(0.2f, 3, 4), wall);
+        RoomMake("South wall left", PrimitiveType.Cube, new Vector3(-15.9f, 1.5f, 1), new Vector3(4.2f, 3, 0.2f), wall);
+        RoomMake("South wall right", PrimitiveType.Cube, new Vector3(-9.2f, 1.5f, 1), new Vector3(2.4f, 3, 0.2f), wall);
+        RoomMake("East wall north pier", PrimitiveType.Cube, new Vector3(-8, 1.5f, -2.45f), new Vector3(0.2f, 3, 1.1f), wall);
+        RoomMake("East wall south pier", PrimitiveType.Cube, new Vector3(-8, 1.5f, 0.45f), new Vector3(0.2f, 3, 1.1f), wall);
+        RoomMake("East wall lintel", PrimitiveType.Cube, new Vector3(-8, 2.85f, -1), new Vector3(0.2f, 0.3f, 1.6f), wall);
 
-        // در فلزی یک‌متری با بخش شیشه‌ای بالایی؛ قفل آویز در نمای بیرونی.
-        Make("East metal door lower panel", PrimitiveType.Cube, new Vector3(-7.91f, 0.6f, -1), new Vector3(0.08f, 1.2f, 0.96f), darkMetal).AddComponent<FarmInteraction>();
-        Make("Door upper glass", PrimitiveType.Cube, new Vector3(-7.90f, 1.6f, -1), new Vector3(0.05f, 0.78f, 0.88f), glass).AddComponent<FarmInteraction>();
-        Make("Door padlock", PrimitiveType.Cube, new Vector3(-7.82f, 0.82f, -0.58f), new Vector3(0.08f, 0.22f, 0.12f), new Color(0.68f, 0.57f, 0.25f));
+        RoomMake("East metal door lower panel", PrimitiveType.Cube, new Vector3(-7.91f, 0.6f, -1), new Vector3(0.08f, 1.2f, 0.96f), darkMetal).AddComponent<FarmInteraction>();
+        RoomMake("Door upper glass", PrimitiveType.Cube, new Vector3(-7.90f, 1.6f, -1), new Vector3(0.05f, 0.78f, 0.88f), glass).AddComponent<FarmInteraction>();
+        RoomMake("Door padlock", PrimitiveType.Cube, new Vector3(-7.82f, 0.82f, -0.58f), new Vector3(0.08f, 0.22f, 0.12f), new Color(0.68f, 0.57f, 0.25f));
 
-        // پنجره جنوبی رو به استخر، با ابعاد تقریبی ۲×۱٫۷ متر.
-        Make("South window glass • pond view", PrimitiveType.Cube, new Vector3(-13, 1.95f, 1.02f), new Vector3(1.9f, 1.55f, 0.05f), glass);
-        Make("South window sill", PrimitiveType.Cube, new Vector3(-13, 1.12f, 1.08f), new Vector3(2.15f, 0.12f, 0.28f), mud);
+        RoomMake("South window glass • pond view", PrimitiveType.Cube, new Vector3(-13, 1.95f, 1.02f), new Vector3(1.9f, 1.55f, 0.05f), glass);
+        RoomMake("South window sill", PrimitiveType.Cube, new Vector3(-13, 1.12f, 1.08f), new Vector3(2.15f, 0.12f, 0.28f), mud);
 
-        // اتاق اصلی در بخش غربی؛ نوار خدماتی در سمت راستِ ورودی شرقی.
-        Make("Utility partition", PrimitiveType.Cube, new Vector3(-10.2f, 1.35f, -1), new Vector3(0.12f, 2.7f, 3.8f), mud);
-        Make("WC partition", PrimitiveType.Cube, new Vector3(-9.15f, 1.2f, -2.05f), new Vector3(2.0f, 2.4f, 0.12f), mud);
-        Make("WC door", PrimitiveType.Cube, new Vector3(-10.0f, 1.0f, -1.98f), new Vector3(0.72f, 2.0f, 0.06f), darkMetal);
-        Make("Storage door", PrimitiveType.Cube, new Vector3(-10.0f, 1.0f, 0.15f), new Vector3(0.72f, 2.0f, 0.06f), darkMetal);
-        Make("WC floor", PrimitiveType.Cube, new Vector3(-9.1f, 0.19f, -2.05f), new Vector3(1.8f, 0.08f, 1.65f), new Color(0.48f, 0.48f, 0.43f));
-        Make("Storage floor", PrimitiveType.Cube, new Vector3(-9.1f, 0.19f, 0.15f), new Vector3(1.8f, 0.08f, 1.55f), new Color(0.48f, 0.40f, 0.30f));
+        // اتاق اصلی در غرب و دو فضای خدماتی ۲×۱٫۷ و ۲×۲ متر در سمت راست ورودی.
+        RoomMake("Utility partition north", PrimitiveType.Cube, new Vector3(-10.2f, 1.35f, -2.75f), new Vector3(0.12f, 2.7f, 0.5f), mud);
+        RoomMake("Utility partition middle", PrimitiveType.Cube, new Vector3(-10.2f, 1.35f, -1.0f), new Vector3(0.12f, 2.7f, 0.5f), mud);
+        RoomMake("Utility partition south", PrimitiveType.Cube, new Vector3(-10.2f, 1.35f, 0.7f), new Vector3(0.12f, 2.7f, 0.5f), mud);
+        RoomMake("WC and storage divider", PrimitiveType.Cube, new Vector3(-9.1f, 1.2f, -1.05f), new Vector3(2.0f, 2.4f, 0.12f), mud);
+        RoomMake("WC door", PrimitiveType.Cube, new Vector3(-10.13f, 1.0f, -2.05f), new Vector3(0.06f, 2.0f, 0.72f), darkMetal).AddComponent<FarmInteraction>();
+        RoomMake("Storage door", PrimitiveType.Cube, new Vector3(-10.13f, 1.0f, 0.05f), new Vector3(0.06f, 2.0f, 0.72f), darkMetal).AddComponent<FarmInteraction>();
+        RoomMake("WC floor • 2m x 1.7m", PrimitiveType.Cube, new Vector3(-9.1f, 0.19f, -2.05f), new Vector3(1.8f, 0.08f, 1.65f), new Color(0.48f, 0.48f, 0.43f));
+        RoomMake("Storage floor • 2m x 2m", PrimitiveType.Cube, new Vector3(-9.1f, 0.19f, 0.0f), new Vector3(1.8f, 0.08f, 1.85f), new Color(0.48f, 0.40f, 0.30f));
 
-        Make("Kitchen cabinet", PrimitiveType.Cube, new Vector3(-11.1f, 0.72f, -0.05f), new Vector3(2.0f, 1.1f, 0.62f), new Color(0.35f, 0.22f, 0.13f));
-        Make("Kitchen worktop", PrimitiveType.Cube, new Vector3(-11.1f, 1.3f, -0.05f), new Vector3(2.05f, 0.12f, 0.68f), new Color(0.55f, 0.52f, 0.44f));
-        Make("Kitchen sink", PrimitiveType.Cube, new Vector3(-11.1f, 1.39f, -0.05f), new Vector3(0.7f, 0.08f, 0.48f), new Color(0.68f, 0.71f, 0.69f));
-        Make("Wood stove", PrimitiveType.Cube, new Vector3(-17.0f, 0.62f, -2.15f), new Vector3(0.9f, 1.2f, 0.85f), new Color(0.16f, 0.14f, 0.12f));
-        Make("Stove fire", PrimitiveType.Sphere, new Vector3(-16.52f, 0.78f, -2.15f), new Vector3(0.08f, 0.28f, 0.3f), new Color(1f, 0.28f, 0.025f));
-        Make("Bitumen roof", PrimitiveType.Cube, new Vector3(-13, 3.08f, -1), new Vector3(10.2f, 0.18f, 4.2f), new Color(0.12f, 0.12f, 0.11f));
+        RoomMake("Kitchen cabinet", PrimitiveType.Cube, new Vector3(-11.1f, 0.72f, -0.05f), new Vector3(2.0f, 1.1f, 0.62f), new Color(0.35f, 0.22f, 0.13f));
+        RoomMake("Kitchen worktop", PrimitiveType.Cube, new Vector3(-11.1f, 1.3f, -0.05f), new Vector3(2.05f, 0.12f, 0.68f), new Color(0.55f, 0.52f, 0.44f));
+        RoomMake("Kitchen sink", PrimitiveType.Cube, new Vector3(-11.1f, 1.39f, -0.05f), new Vector3(0.7f, 0.08f, 0.48f), new Color(0.68f, 0.71f, 0.69f));
+        RoomMake("Wood stove", PrimitiveType.Cube, new Vector3(-17.0f, 0.62f, -2.15f), new Vector3(0.9f, 1.2f, 0.85f), new Color(0.16f, 0.14f, 0.12f));
+        RoomMake("Stove fire", PrimitiveType.Sphere, new Vector3(-16.52f, 0.78f, -2.15f), new Vector3(0.08f, 0.28f, 0.3f), new Color(1f, 0.28f, 0.025f));
+        RoomMake("Bitumen roof", PrimitiveType.Cube, new Vector3(-13, 3.08f, -1), new Vector3(10.2f, 0.18f, 4.2f), new Color(0.12f, 0.12f, 0.11f));
     }
 
     private static void BuildPlayer()
