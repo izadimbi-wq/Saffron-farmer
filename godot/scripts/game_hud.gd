@@ -40,7 +40,7 @@ func _update_hud() -> void:
 	var water_day := day_number % 9 == 0
 	var water_open := water_day and minute_of_day < 120
 	var water_text := "نوبت آب: فعال" if water_open else ("نوبت آب امروز پایان یافت" if water_day else "امروز نوبت آب نیست")
-	label.text = "روز %d   %02d:%02d\\n%s\\nآب استخر: %.1f مترمکعب   |   برداشت ثبت‌شده: %d گل   |   H: ثبت برداشت   |   E: سوار/پیاده   |   C: تغییر دوربین   |   WASD: رانندگی" % [day_number, hour, minute, water_text, GameState.pool_water_volume_m3, GameState.harvested_flowers]
+	label.text = "روز %d   %02d:%02d\n%s\nآب استخر: %.1f مترمکعب   |   برداشت ثبت‌شده: %d گل   |   H: ثبت برداشت   |   E: سوار/پیاده   |   C: تغییر دوربین   |   WASD: حرکت/رانندگی" % [day_number, hour, minute, water_text, GameState.pool_water_volume_m3, GameState.harvested_flowers]
 
 func _create_touch_controls() -> void:
 	_add_hold_button("◀", "left", 24, -174, false)
