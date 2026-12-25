@@ -121,8 +121,8 @@ public static class FarmBootstrap
         Make("East wall lintel", PrimitiveType.Cube, new Vector3(-8, 2.85f, -1), new Vector3(0.2f, 0.3f, 1.6f), wall);
 
         // در فلزی یک‌متری با بخش شیشه‌ای بالایی؛ قفل آویز در نمای بیرونی.
-        Make("East metal door lower panel", PrimitiveType.Cube, new Vector3(-7.91f, 0.6f, -1), new Vector3(0.08f, 1.2f, 0.96f), darkMetal);
-        Make("Door upper glass", PrimitiveType.Cube, new Vector3(-7.90f, 1.6f, -1), new Vector3(0.05f, 0.78f, 0.88f), glass);
+        Make("East metal door lower panel", PrimitiveType.Cube, new Vector3(-7.91f, 0.6f, -1), new Vector3(0.08f, 1.2f, 0.96f), darkMetal).AddComponent<FarmInteraction>();
+        Make("Door upper glass", PrimitiveType.Cube, new Vector3(-7.90f, 1.6f, -1), new Vector3(0.05f, 0.78f, 0.88f), glass).AddComponent<FarmInteraction>();
         Make("Door padlock", PrimitiveType.Cube, new Vector3(-7.82f, 0.82f, -0.58f), new Vector3(0.08f, 0.22f, 0.12f), new Color(0.68f, 0.57f, 0.25f));
 
         // پنجره جنوبی رو به استخر، با ابعاد تقریبی ۲×۱٫۷ متر.
