@@ -37,7 +37,7 @@ jobs:
           targetPlatform: Android
           buildsPath: build
           buildName: SaffronFarmer
-          androidAppBundle: false
+          unityVersion: 6000.0.35f1
           allowDirtyBuild: true
 
       - name: Upload APK
