@@ -114,10 +114,10 @@ func _build_village() -> void:
 	_box(self, Vector3(13, 0.14, 108), Vector3(0, 0.03, -73), mats["asphalt"], "Radkan_Asphalt_Street")
 	_box(self, Vector3(18, 0.12, 108), Vector3(0, -0.015, -73), mats["road_edge"], "Street_Shoulder")
 	_box(self, Vector3(13, 0.15, 108), Vector3(0, 0.08, -73), mats["asphalt"], "Street_Surface")
-	for side in [-1.0, 1.0]:
-		for i in range(4):
-			var z := -116.0 + float(i) * 25.0
-			var x := side * 14.5
+	for side: float in [-1.0, 1.0]:
+		for i: int in range(4):
+			var z: float = -116.0 + float(i) * 25.0
+			var x: float = side * 14.5
 			_box(self, Vector3(9.0, 5.2, 11.0), Vector3(x, 2.6, z), mats["plaster"], "Village_Shop")
 			_box(self, Vector3(9.3, 0.45, 11.3), Vector3(x, 5.25, z), mats["roof"], "Shop_Roof")
 			_box(self, Vector3(2.6, 2.3, 0.16), Vector3(x, 2.15, z + (1.0 if side > 0 else -1.0) * 5.58), mats["dark"], "Shop_Door")
