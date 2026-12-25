@@ -122,9 +122,16 @@ public static class FarmBootstrap
         RoomMake("East wall south pier", PrimitiveType.Cube, new Vector3(-8, 1.5f, 0.45f), new Vector3(0.2f, 3, 1.1f), wall);
         RoomMake("East wall lintel", PrimitiveType.Cube, new Vector3(-8, 2.85f, -1), new Vector3(0.2f, 0.3f, 1.6f), wall);
 
-        RoomMake("East metal door lower panel", PrimitiveType.Cube, new Vector3(-7.91f, 0.6f, -1), new Vector3(0.08f, 1.2f, 0.96f), darkMetal).AddComponent<FarmInteraction>();
-        RoomMake("Door upper glass", PrimitiveType.Cube, new Vector3(-7.90f, 1.6f, -1), new Vector3(0.05f, 0.78f, 0.88f), glass).AddComponent<FarmInteraction>();
-        RoomMake("Door padlock", PrimitiveType.Cube, new Vector3(-7.82f, 0.82f, -0.58f), new Vector3(0.08f, 0.22f, 0.12f), new Color(0.68f, 0.57f, 0.25f));
+        var eastDoor = RoomMake("East metal door", PrimitiveType.Cube, new Vector3(-7.91f, 1.0f, -1), new Vector3(0.08f, 2.0f, 0.96f), darkMetal);
+        eastDoor.AddComponent<FarmInteraction>();
+        var upperGlass = RoomMake("Door upper glass", PrimitiveType.Cube, Vector3.zero, new Vector3(0.05f, 0.78f, 0.88f), glass);
+        upperGlass.transform.SetParent(eastDoor.transform, false);
+        upperGlass.transform.localPosition = new Vector3(0.055f, 0.58f, 0f);
+        upperGlass.GetComponent<Collider>().enabled = false;
+        var padlock = RoomMake("Door padlock", PrimitiveType.Cube, Vector3.zero, new Vector3(0.08f, 0.22f, 0.12f), new Color(0.68f, 0.57f, 0.25f));
+        padlock.transform.SetParent(eastDoor.transform, false);
+        padlock.transform.localPosition = new Vector3(0.08f, -0.18f, 0.39f);
+        padlock.GetComponent<Collider>().enabled = false;
 
         RoomMake("South window glass • pond view", PrimitiveType.Cube, new Vector3(-13, 1.95f, 1.02f), new Vector3(1.9f, 1.55f, 0.05f), glass);
         RoomMake("South window sill", PrimitiveType.Cube, new Vector3(-13, 1.12f, 1.08f), new Vector3(2.15f, 0.12f, 0.28f), mud);
