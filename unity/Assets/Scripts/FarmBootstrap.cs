@@ -372,16 +372,21 @@ public static class FarmBootstrap
 
     private static void BuildFarmerVehicle()
     {
-        // خودروی سفید MVM X22 کشاورز؛ جلوی درِ شرقی اتاقک، رو به در پارک شده است.
-        // محور طولی خودرو در راستای شمال-جنوب است؛ جلوی خودرو به سمت غرب و ورودی اتاق.
+        // خودروی سفید MVM X22 Pro IE کشاورز؛ جلوی درِ شرقی اتاقک، رو به در پارک شده است.
+        // محور طولی خودرو شرق-غرب است؛ جلوی خودرو به سمت غرب و درِ شرقی اتاق قرار دارد.
         Vector3 center = new Vector3(11.7f, 0f, 52f);
         Color pearlWhite = new Color(0.88f, 0.89f, 0.87f);
         Color glass = new Color(0.12f, 0.19f, 0.22f);
         Color rubber = new Color(0.045f, 0.048f, 0.05f);
         Color trim = new Color(0.18f, 0.19f, 0.18f);
 
+        Quaternion carFacing = Quaternion.Euler(0f, 90f, 0f);
         GameObject CarPart(string name, PrimitiveType type, Vector3 local, Vector3 scale, Color color)
-            => Make("MVM X22 • " + name, type, center + local, scale, color);
+        {
+            var part = Make("MVM X22 Pro IE • " + name, type, center + carFacing * local, scale, color);
+            part.transform.rotation = carFacing * part.transform.rotation;
+            return part;
+        }
 
         CarPart("lower body", PrimitiveType.Cube, new Vector3(0f, 0.72f, 0f), new Vector3(1.78f, 0.62f, 4.18f), pearlWhite);
         CarPart("hood", PrimitiveType.Cube, new Vector3(0f, 1.02f, -1.42f), new Vector3(1.72f, 0.22f, 1.05f), pearlWhite);
