@@ -13,6 +13,7 @@ func _ready() -> void:
 	_build_roadside_life()
 	_build_dirt_road_and_channel()
 	_build_farm()
+	_build_farm_details()
 	_build_camera_and_light()
 
 func _mat(key: String, color: Color, roughness: float = 1.0) -> void:
@@ -49,6 +50,9 @@ func _create_materials() -> void:
 	_mat("wool_shadow", Color(0.61, 0.59, 0.53))
 	_mat("wood", Color(0.30, 0.19, 0.10))
 	_mat("gold", Color(0.78, 0.59, 0.20))
+	_mat("mesh", Color(0.58, 0.60, 0.56))
+	_mat("cement_dark", Color(0.24, 0.23, 0.20))
+	_mat("fish", Color(0.66, 0.55, 0.32))
 
 func _box(parent: Node3D, size: Vector3, pos: Vector3, material: Material, node_name: String = "Block") -> MeshInstance3D:
 	var item := MeshInstance3D.new()
@@ -266,6 +270,66 @@ func _build_farm() -> void:
 	for x in [-85.0, -83.0]:
 		for z in [25.7, 28.4]:
 			_sphere(self, Vector3(0.68, 0.68, 0.34), Vector3(x, 0.48, z), mats["dark"], "SUV_Wheel")
+
+
+func _build_farm_details() -> void:
+	# Fine mesh fence around the pool, with visible top and middle tension rails.
+	for z: float in [40.0, 94.0]:
+		for i in range(33):
+			var x := -93.0 + float(i) * 0.6875
+			_box(self, Vector3(0.035, 1.28, 0.035), Vector3(x, 0.88, z), mats["mesh"], "Pool_Wire_Mesh_Vertical")
+		for y: float in [0.45, 1.25, 1.52]:
+			_box(self, Vector3(22.0, 0.045, 0.045), Vector3(-82.0, y, z), mats["metal"], "Pool_Fence_Tension_Rail")
+	for x: float in [-93.0, -71.0]:
+		for i in range(25):
+			var z := 40.0 + float(i) * 2.25
+			_box(self, Vector3(0.035, 1.28, 0.035), Vector3(x, 0.88, z), mats["mesh"], "Pool_Wire_Mesh_Vertical")
+		for y: float in [0.45, 1.25, 1.52]:
+			_box(self, Vector3(0.045, 0.045, 54.0), Vector3(x, y, 67.0), mats["metal"], "Pool_Fence_Tension_Rail")
+	# Gate leaf, diagonal brace, hinges and latch at the south-east access.
+	_box(self, Vector3(3.0, 1.42, 0.09), Vector3(-72.5, 0.9, 96.0), mats["mesh"], "Pool_Gate_Mesh")
+	_box(self, Vector3(0.08, 1.48, 0.12), Vector3(-74.0, 0.9, 96.0), mats["metal"], "Pool_Gate_Hinge_Post")
+	_box(self, Vector3(0.08, 1.48, 0.12), Vector3(-71.0, 0.9, 96.0), mats["metal"], "Pool_Gate_Latch_Post")
+	_box(self, Vector3(2.8, 0.07, 0.07), Vector3(-72.5, 0.9, 96.0), mats["metal"], "Pool_Gate_Diagonal_Brace")
+	# Darker exterior render, roof edge, door hardware and window frame details.
+	_box(self, Vector3(10.08, 0.16, 4.08), Vector3(-96.0, 3.48, 34.0), mats["cement_dark"], "Worker_Room_Roof_Fascia")
+	for z: float in [31.9, 36.1]:
+		_box(self, Vector3(10.15, 0.12, 0.12), Vector3(-96.0, 0.18, z), mats["cement_dark"], "Worker_Room_Foundation")
+	for y: float in [1.32, 2.45]:
+		_box(self, Vector3(0.10, 0.07, 1.18), Vector3(-90.78, y, 34.0), mats["metal"], "Door_Frame_Horizontal")
+	for z: float in [33.42, 34.58]:
+		_box(self, Vector3(0.10, 2.25, 0.07), Vector3(-90.78, 1.25, z), mats["metal"], "Door_Frame_Vertical")
+	_box(self, Vector3(0.10, 0.10, 0.18), Vector3(-90.68, 0.95, 34.62), mats["gold"], "Door_Handle")
+	_box(self, Vector3(0.12, 0.32, 0.16), Vector3(-90.65, 0.72, 34.62), mats["dark"], "Door_Padlock")
+	for x: float in [-97.25, -94.75]:
+		_box(self, Vector3(0.12, 1.72, 0.12), Vector3(x, 2.15, 31.82), mats["white"], "Window_Frame_Side")
+	for y: float in [1.32, 2.98]:
+		_box(self, Vector3(2.62, 0.12, 0.12), Vector3(-96.0, y, 31.82), mats["white"], "Window_Frame_Top_Bottom")
+	_box(self, Vector3(0.10, 1.55, 0.12), Vector3(-96.0, 2.15, 31.78), mats["metal"], "Window_Mullion")
+	# Wooden shade above the pool-facing window.
+	_box(self, Vector3(2.9, 0.12, 0.85), Vector3(-96.0, 3.12, 31.35), mats["wood"], "Worker_Room_Window_Shade")
+	# Farm sign text faces the approaching road; real readable lettering in 3D.
+	var sign_text := Label3D.new()
+	sign_text.text = "مزرعه زعفران شاهگلی"
+	sign_text.font_size = 56
+	sign_text.pixel_size = 0.012
+	sign_text.modulate = Color(1.0, 0.82, 0.36)
+	sign_text.position = Vector3(2.1, 2.38, 8.08)
+	sign_text.rotation_degrees = Vector3(0, 180, 0)
+	sign_text.billboard = BaseMaterial3D.BILLBOARD_DISABLED
+	add_child(sign_text)
+	# A few visible fish silhouettes below the surface of the storage pool.
+	for i in range(5):
+		var fx := -88.0 + float(i) * 2.8
+		var fz := 53.0 + float((i * 7) % 29)
+		_sphere(self, Vector3(0.72, 0.22, 0.34), Vector3(fx, 0.38, fz), mats["fish"], "River_Fish_Body")
+		_sphere(self, Vector3(0.24, 0.12, 0.20), Vector3(fx - 0.43, 0.39, fz), mats["gold"], "River_Fish_Tail")
+	# Dry boundary stones and scattered scrub around the farm perimeter.
+	for i in range(28):
+		var sx := -104.0 + float((i * 19) % 108)
+		var sz := 18.0 + float((i * 13) % 100)
+		if sx > -68.0 or sz < 30.0 or sz > 99.0:
+			_sphere(self, Vector3(0.8, 0.34, 0.62), Vector3(sx, 0.10, sz), mats["stone"], "Farm_Boundary_Stone")
 
 func _build_camera_and_light() -> void:
 	var sun := DirectionalLight3D.new()
