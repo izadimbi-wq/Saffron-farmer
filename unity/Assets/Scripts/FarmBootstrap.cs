@@ -1,9 +1,11 @@
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
+using System.Collections.Generic;
 
 public static class FarmBootstrap
 {
+    private static readonly Dictionary<Color32, Material> MaterialCache = new Dictionary<Color32, Material>();
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void BuildWorld()
     {
@@ -14,13 +16,17 @@ public static class FarmBootstrap
         RenderSettings.fog = true;
         RenderSettings.fogColor = new Color(0.69f, 0.70f, 0.61f);
         RenderSettings.fogDensity = 0.0035f;
+        RenderSettings.ambientIntensity = 1.05f;
 
         var sun = new GameObject("Radkan Sun").AddComponent<Light>();
         sun.type = LightType.Directional;
-        sun.intensity = 1.15f;
+        sun.intensity = 1.25f;
+        sun.shadows = LightShadows.Soft;
+        sun.shadowStrength = 0.72f;
         sun.transform.rotation = Quaternion.Euler(48f, -32f, 0f);
 
-        Make("Ground • Radkan soil", PrimitiveType.Cube, new Vector3(0, -0.55f, 12), new Vector3(110, 1, 100), new Color(0.48f, 0.36f, 0.23f));
+        var ground = Make("Ground • Radkan soil", PrimitiveType.Cube, new Vector3(0, -0.55f, 12), new Vector3(110, 1, 100), Color.white);
+        ApplySurface(ground, new Color(0.25f, 0.18f, 0.11f), new Color(0.62f, 0.47f, 0.30f), 41, new Vector2(18, 18));
         BuildPond();
         BuildCanalAndRoad();
         BuildField();
@@ -31,10 +37,54 @@ public static class FarmBootstrap
 
     private static Material Mat(Color color)
     {
+        var key = (Color32)color;
+        if (MaterialCache.TryGetValue(key, out var cached)) return cached;
         var shader = Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Standard");
         var m = new Material(shader);
         m.color = color;
+        if (m.HasProperty("_Smoothness")) m.SetFloat("_Smoothness", 0.18f);
+        MaterialCache[key] = m;
         return m;
+    }
+
+    private static Texture2D MakeNoiseTexture(Color dark, Color light, int seed, int size = 128)
+    {
+        var texture = new Texture2D(size, size, TextureFormat.RGB24, true);
+        texture.name = "Generated farm surface";
+        texture.wrapMode = TextureWrapMode.Repeat;
+        texture.filterMode = FilterMode.Bilinear;
+        var pixels = new Color[size * size];
+        var random = new System.Random(seed);
+        var noise = new float[16 * 16];
+        for (int i = 0; i < noise.Length; i++) noise[i] = (float)random.NextDouble();
+        for (int y = 0; y < size; y++)
+        for (int x = 0; x < size; x++)
+        {
+            float gx = x * 15f / (size - 1);
+            float gy = y * 15f / (size - 1);
+            int x0 = Mathf.FloorToInt(gx), y0 = Mathf.FloorToInt(gy);
+            int x1 = Mathf.Min(x0 + 1, 15), y1 = Mathf.Min(y0 + 1, 15);
+            float fx = gx - x0, fy = gy - y0;
+            float a = Mathf.Lerp(noise[y0 * 16 + x0], noise[y0 * 16 + x1], fx);
+            float b = Mathf.Lerp(noise[y1 * 16 + x0], noise[y1 * 16 + x1], fx);
+            float n = Mathf.Lerp(a, b, fy);
+            pixels[y * size + x] = Color.Lerp(dark, light, Mathf.Clamp01(0.18f + n * 0.72f));
+        }
+        texture.SetPixels(pixels);
+        texture.Apply(true, true);
+        return texture;
+    }
+
+    private static void ApplySurface(GameObject target, Color dark, Color light, int seed, Vector2 tiling)
+    {
+        var renderer = target.GetComponent<Renderer>();
+        if (!renderer) return;
+        var material = new Material(Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Standard"));
+        material.color = Color.white;
+        material.mainTexture = MakeNoiseTexture(dark, light, seed);
+        material.mainTextureScale = tiling;
+        if (material.HasProperty("_Smoothness")) material.SetFloat("_Smoothness", 0.08f);
+        renderer.material = material;
     }
 
     private static GameObject Make(string name, PrimitiveType type, Vector3 pos, Vector3 scale, Color color)
@@ -57,7 +107,14 @@ public static class FarmBootstrap
         Make("Pond east bank", PrimitiveType.Cube, new Vector3(31, -3f, 20), new Vector3(1f, 6f, 52f), bank);
         Make("Pond north bank", PrimitiveType.Cube, new Vector3(20, -3f, -6), new Vector3(22f, 6f, 1f), bank);
         Make("Pond south bank", PrimitiveType.Cube, new Vector3(20, -3f, 46), new Vector3(22f, 6f, 1f), bank);
-        Make("Pond water", PrimitiveType.Cube, new Vector3(20, -0.25f, 20), new Vector3(20, 0.12f, 50), new Color(0.10f, 0.39f, 0.49f));
+        var water = Make("Pond water", PrimitiveType.Cube, new Vector3(20, -0.25f, 20), new Vector3(20, 0.12f, 50), new Color(0.10f, 0.39f, 0.49f));
+        var waterMaterial = water.GetComponent<Renderer>().material;
+        if (waterMaterial.HasProperty("_Smoothness")) waterMaterial.SetFloat("_Smoothness", 0.88f);
+        for (int i = 0; i < 9; i++)
+        {
+            var ripple = Make("Water surface ripple", PrimitiveType.Cube, new Vector3(12 + i * 2.1f, -0.185f, 8 + (i % 3) * 11), new Vector3(1.2f, 0.008f, 0.035f), new Color(0.32f, 0.62f, 0.66f));
+            ripple.GetComponent<Collider>().enabled = false;
+        }
         for (int x = 9; x <= 31; x += 2)
         {
             Make("Pond edge stone", PrimitiveType.Cube, new Vector3(x, 0.05f, -6), new Vector3(1.7f, 0.25f, 0.6f), new Color(0.48f, 0.45f, 0.38f));
@@ -75,7 +132,8 @@ public static class FarmBootstrap
 
     private static void BuildField()
     {
-        Make("Saffron field", PrimitiveType.Cube, new Vector3(-23, -0.08f, 23), new Vector3(28, 0.2f, 42), new Color(0.39f, 0.28f, 0.18f));
+        var field = Make("Saffron field", PrimitiveType.Cube, new Vector3(-23, -0.08f, 23), new Vector3(28, 0.2f, 42), Color.white);
+        ApplySurface(field, new Color(0.22f, 0.13f, 0.08f), new Color(0.50f, 0.34f, 0.20f), 73, new Vector2(12, 20));
         for (int row = 0; row < 14; row++)
         for (int col = 0; col < 10; col++)
         {
