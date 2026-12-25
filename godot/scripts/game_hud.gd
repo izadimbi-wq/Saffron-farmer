@@ -96,10 +96,18 @@ func _add_action_button(caption: String, action: String, x: float, y: float) -> 
 
 func _set_touch_action(action: String, pressed: bool) -> void:
 	match action:
-		"forward": GameState.touch_forward = pressed
-		"reverse": GameState.touch_reverse = pressed
-		"left": GameState.touch_left = pressed
-		"right": GameState.touch_right = pressed
+		"forward":
+			GameState.touch_forward = pressed
+			GameState.touch_walk_forward = pressed
+		"reverse":
+			GameState.touch_reverse = pressed
+			GameState.touch_walk_reverse = pressed
+		"left":
+			GameState.touch_left = pressed
+			GameState.touch_walk_left = pressed
+		"right":
+			GameState.touch_right = pressed
+			GameState.touch_walk_right = pressed
 
 func _toggle_vehicle() -> void:
 	var vehicle := get_tree().current_scene.get_node_or_null("MVM_X22_Pro_IE_Player_Vehicle")
