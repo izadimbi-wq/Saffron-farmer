@@ -123,6 +123,21 @@ func _build_village() -> void:
 			_box(self, Vector3(2.6, 2.3, 0.16), Vector3(x, 2.15, z + (1.0 if side > 0 else -1.0) * 5.58), mats["dark"], "Shop_Door")
 			_box(self, Vector3(2.0, 1.5, 0.18), Vector3(x - side * 2.2, 3.0, z + (1.0 if side > 0 else -1.0) * 5.6), mats["glass"], "Shop_Window")
 			_box(self, Vector3(3.2, 0.55, 0.28), Vector3(x, 4.35, z + (1.0 if side > 0 else -1.0) * 5.65), mats["blue"], "Shop_Signboard")
+			var front: float = z + (1.0 if side > 0 else -1.0) * 5.72
+			# Window frame and a shallow shade give the simple shop fronts more depth.
+			_box(self, Vector3(0.12, 1.72, 0.22), Vector3(x - side * 3.28, 3.0, front), mats["wood"], "Shop_Window_Frame")
+			_box(self, Vector3(0.12, 1.72, 0.22), Vector3(x - side * 1.12, 3.0, front), mats["wood"], "Shop_Window_Frame")
+			_box(self, Vector3(2.28, 0.12, 0.22), Vector3(x - side * 2.2, 3.82, front), mats["wood"], "Shop_Window_Frame")
+			_box(self, Vector3(2.28, 0.12, 0.22), Vector3(x - side * 2.2, 2.18, front), mats["wood"], "Shop_Window_Frame")
+			_box(self, Vector3(2.7, 0.18, 1.0), Vector3(x - side * 2.2, 3.95, z + (1.0 if side > 0 else -1.0) * 6.05), mats["roof"], "Shop_Window_Shade")
+			_box(self, Vector3(0.12, 0.12, 0.12), Vector3(x + side * 1.05, 2.2, front), mats["gold"], "Shop_Door_Handle")
+	# Simple roadside lamps along the paved village street.
+	for lamp_z: float in [-104.0, -76.0, -48.0]:
+		for lamp_side: float in [-1.0, 1.0]:
+			var lamp_x: float = lamp_side * 7.7
+			_cylinder(self, 0.09, 5.2, Vector3(lamp_x, 2.6, lamp_z), mats["metal"], "Village_Lamp_Pole")
+			_box(self, Vector3(0.85, 0.12, 0.32), Vector3(lamp_x, 5.15, lamp_z), mats["metal"], "Village_Lamp_Arm")
+			_sphere(self, Vector3(0.42, 0.24, 0.38), Vector3(lamp_x, 5.02, lamp_z), mats["gold"], "Village_Lamp_Light")
 	# Small roundabout and Radkan astronomical tower landmark.
 	_cylinder(self, 5.0, 0.18, Vector3(0, 0.12, -132), mats["stone"], "Village_Roundabout")
 	_cylinder(self, 1.15, 5.0, Vector3(0, 2.7, -132), mats["plaster_light"], "Radkan_Tower_Base")
