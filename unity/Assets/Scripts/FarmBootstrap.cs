@@ -67,10 +67,10 @@ public static class FarmBootstrap
 
     private static void BuildCanalAndRoad()
     {
-        Make("Dirt road", PrimitiveType.Cube, new Vector3(0, -0.02f, -13), new Vector3(100, 0.12f, 5), new Color(0.35f, 0.29f, 0.21f));
-        Make("Water channel", PrimitiveType.Cube, new Vector3(0, 0.02f, -8), new Vector3(100, 0.18f, 0.8f), new Color(0.16f, 0.43f, 0.49f));
-        Make("Channel branch", PrimitiveType.Cube, new Vector3(10, 0.03f, -2), new Vector3(0.8f, 0.18f, 12), new Color(0.16f, 0.43f, 0.49f));
-        Make("Water gate • pond branch", PrimitiveType.Cube, new Vector3(10, 0.4f, -3), new Vector3(1.1f, 1.0f, 0.18f), new Color(0.25f, 0.22f, 0.17f)).AddComponent<FarmInteraction>();
+        Make("Dirt road", PrimitiveType.Cube, new Vector3(0, -0.02f, -20), new Vector3(100, 0.12f, 5), new Color(0.35f, 0.29f, 0.21f));
+        Make("Water channel", PrimitiveType.Cube, new Vector3(0, 0.02f, -15), new Vector3(100, 0.18f, 0.8f), new Color(0.16f, 0.43f, 0.49f));
+        Make("Channel branch", PrimitiveType.Cube, new Vector3(10, 0.03f, -9), new Vector3(0.8f, 0.18f, 12), new Color(0.16f, 0.43f, 0.49f));
+        Make("Water gate • pond branch", PrimitiveType.Cube, new Vector3(10, 0.4f, -9), new Vector3(1.1f, 1.0f, 0.18f), new Color(0.25f, 0.22f, 0.17f)).AddComponent<FarmInteraction>();
     }
 
     private static void BuildField()
@@ -93,24 +93,24 @@ public static class FarmBootstrap
         var wood = new Color(0.28f, 0.22f, 0.15f);
         for (int x = -48; x <= 48; x += 4)
         {
-            Make("Fence post", PrimitiveType.Cube, new Vector3(x, 0.8f, -3), new Vector3(0.18f, 1.6f, 0.18f), wood);
+            Make("Fence post", PrimitiveType.Cube, new Vector3(x, 0.8f, -18), new Vector3(0.18f, 1.6f, 0.18f), wood);
             Make("Fence post", PrimitiveType.Cube, new Vector3(x, 0.8f, 48), new Vector3(0.18f, 1.6f, 0.18f), wood);
         }
-        Make("Fence rail north", PrimitiveType.Cube, new Vector3(0, 1.15f, -3), new Vector3(96, 0.12f, 0.12f), wood);
+        Make("Fence rail north", PrimitiveType.Cube, new Vector3(0, 1.15f, -18), new Vector3(96, 0.12f, 0.12f), wood);
         Make("Fence rail south", PrimitiveType.Cube, new Vector3(0, 1.15f, 48), new Vector3(96, 0.12f, 0.12f), wood);
-        Make("Entrance gate", PrimitiveType.Cube, new Vector3(0, 0.9f, -3), new Vector3(3.2f, 1.7f, 0.16f), new Color(0.31f, 0.23f, 0.14f)).AddComponent<FarmInteraction>();
+        Make("Entrance gate", PrimitiveType.Cube, new Vector3(0, 0.9f, -18), new Vector3(3.2f, 1.7f, 0.16f), new Color(0.31f, 0.23f, 0.14f)).AddComponent<FarmInteraction>();
     }
 
     private static void BuildWorkerRoom()
     {
         // پلان موقت ۱۰×۴ متر؛ ورودی فلزی در ضلع شرقی و پنجره رو به استخر در ضلع جنوبی.
         // تقسیم‌بندی داخلی تا دریافت عکس و نقشه واقعی، قابل تنظیم باقی می‌ماند.
-        var wall = new Color(0.31f, 0.29f, 0.25f);
+        var offset = new Vector3(33f, 0f, -11f); // اتاق کنار ضلع شمالی استخر؛ پنجره جنوبی رو به آب\n        GameObject RoomMake(string n, PrimitiveType t, Vector3 p, Vector3 s, Color col) => Make(n, t, p + offset, s, col);\n        var wall = new Color(0.31f, 0.29f, 0.25f);
         var mud = new Color(0.62f, 0.49f, 0.33f);
         var darkMetal = new Color(0.12f, 0.14f, 0.15f);
         var glass = new Color(0.34f, 0.61f, 0.68f);
 
-        Make("Earthen floor • 10m x 4m", PrimitiveType.Cube, new Vector3(-13, 0.08f, -1), new Vector3(9.7f, 0.16f, 3.7f), mud);
+        RoomMake("Earthen floor • 10m x 4m", PrimitiveType.Cube, new Vector3(-13, 0.08f, -1), new Vector3(9.7f, 0.16f, 3.7f), mud);
         // پیرامون اتاق؛ بازشوی در در دیوار شرقی حفظ می‌شود.
         Make("North wall • earthen plaster", PrimitiveType.Cube, new Vector3(-13, 1.5f, -3), new Vector3(10, 3, 0.2f), wall);
         Make("West wall • earthen plaster", PrimitiveType.Cube, new Vector3(-18, 1.5f, -1), new Vector3(0.2f, 3, 4), wall);
