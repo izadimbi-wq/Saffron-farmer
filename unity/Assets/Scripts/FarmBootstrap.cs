@@ -253,33 +253,66 @@ public static class FarmBootstrap
 
     private static void BuildFence()
     {
-        // حصار موقت پیرامونی برای دربرگرفتن جاده جنوبی، کانال، استخر و اتاقک شمال‌غربی.
-        // شکل دقیق مرز زرد تا دریافت فایل KML/مختصات گوشه‌ها، برداشت تقریبی است.
+        // مرز تقریبی چندضلعی بر اساس تصویر هوایی کاربر؛ ابعاد صرفاً مقیاس نمونه Unity هستند.
+        // شمال +Z، جنوب -Z، شرق +X، غرب -X.
         var metal = new Color(0.25f, 0.28f, 0.27f);
-        const float west = -48f, east = 48f, south = -45f, north = 62f;
-        const float postY = 0.9f;
-
-        // اضلاع شمالی و جنوبی؛ ورودی خودرو/کشاورز در ضلع جنوبی باز گذاشته می‌شود.
-        for (int x = -48; x <= 48; x += 4)
+        Vector3[] boundary =
         {
-            if (x < -2 || x > 2)
-                Make("Farm perimeter south post", PrimitiveType.Cube, new Vector3(x, postY, south), new Vector3(0.16f, 1.8f, 0.16f), metal);
-            Make("Farm perimeter north post", PrimitiveType.Cube, new Vector3(x, postY, north), new Vector3(0.16f, 1.8f, 0.16f), metal);
+            new Vector3(-38f, 0f, -49f),
+            new Vector3(34f, 0f, -49f),
+            new Vector3(46f, 0f, -24f),
+            new Vector3(43f, 0f, 48f),
+            new Vector3(23f, 0f, 76f),
+            new Vector3(-29f, 0f, 70f),
+            new Vector3(-43f, 0f, 23f)
+        };
+
+        for (int edge = 0; edge < boundary.Length; edge++)
+        {
+            Vector3 a = boundary[edge];
+            Vector3 b = boundary[(edge + 1) % boundary.Length];
+            Vector3 delta = b - a;
+            float length = delta.magnitude;
+            Vector3 direction = delta.normalized;
+            int postCount = Mathf.Max(1, Mathf.CeilToInt(length / 4f));
+            bool southEdge = edge == 0;
+
+            for (int i = 0; i <= postCount; i++)
+            {
+                float t = i / (float)postCount;
+                Vector3 p = Vector3.Lerp(a, b, t);
+                Make("Farm boundary fence post", PrimitiveType.Cube,
+                    new Vector3(p.x, 0.9f, p.z), new Vector3(0.16f, 1.8f, 0.16f), metal);
+            }
+
+            // دروازه ۳٫۲ متری در ضلع جنوبی؛ ریل‌ها در دهانه قطع می‌شوند.
+            int railPieces = Mathf.CeilToInt(length / 3f);
+            for (int i = 0; i < railPieces; i++)
+            {
+                float t0 = i / (float)railPieces;
+                float t1 = (i + 1) / (float)railPieces;
+                float tm = (t0 + t1) * 0.5f;
+                Vector3 mid = Vector3.Lerp(a, b, tm);
+                if (southEdge && Mathf.Abs(mid.x - (-2f)) < 2.2f) continue;
+
+                Vector3 p0 = Vector3.Lerp(a, b, t0);
+                Vector3 p1 = Vector3.Lerp(a, b, t1);
+                Vector3 center = (p0 + p1) * 0.5f;
+                var railLow = Make("Farm boundary lower rail", PrimitiveType.Cube,
+                    new Vector3(center.x, 0.55f, center.z),
+                    new Vector3((p1 - p0).magnitude, 0.07f, 0.07f), metal);
+                railLow.transform.rotation = Quaternion.LookRotation(direction, Vector3.up);
+                var railHigh = Make("Farm boundary upper rail", PrimitiveType.Cube,
+                    new Vector3(center.x, 1.35f, center.z),
+                    new Vector3((p1 - p0).magnitude, 0.07f, 0.07f), metal);
+                railHigh.transform.rotation = Quaternion.LookRotation(direction, Vector3.up);
+            }
         }
-        Make("Farm south rail west", PrimitiveType.Cube, new Vector3(-25f, 1.15f, south), new Vector3(46f, 0.10f, 0.10f), metal);
-        Make("Farm south rail east", PrimitiveType.Cube, new Vector3(25f, 1.15f, south), new Vector3(46f, 0.10f, 0.10f), metal);
-        Make("Farm north rail", PrimitiveType.Cube, new Vector3(0f, 1.15f, north), new Vector3(96f, 0.10f, 0.10f), metal);
-        var entrance = Make("Farm entrance gate • south", PrimitiveType.Cube, new Vector3(0f, 0.95f, south), new Vector3(3.2f, 1.7f, 0.14f), new Color(0.31f, 0.23f, 0.14f));
+
+        var entrance = Make("Farm entrance gate • south", PrimitiveType.Cube,
+            new Vector3(-2f, 0.95f, -49f), new Vector3(3.2f, 1.7f, 0.14f),
+            new Color(0.31f, 0.23f, 0.14f));
         entrance.AddComponent<FarmInteraction>();
-
-        // اضلاع شرقی و غربی، پیوسته و هم‌ارتفاع با دروازه.
-        for (int z = -44; z <= 60; z += 4)
-        {
-            Make("Farm perimeter west post", PrimitiveType.Cube, new Vector3(west, postY, z), new Vector3(0.16f, 1.8f, 0.16f), metal);
-            Make("Farm perimeter east post", PrimitiveType.Cube, new Vector3(east, postY, z), new Vector3(0.16f, 1.8f, 0.16f), metal);
-        }
-        Make("Farm west rail", PrimitiveType.Cube, new Vector3(west, 1.15f, 8.5f), new Vector3(0.10f, 0.10f, 107f), metal);
-        Make("Farm east rail", PrimitiveType.Cube, new Vector3(east, 1.15f, 8.5f), new Vector3(0.10f, 0.10f, 107f), metal);
     }
 
         private static void BuildWorkerRoom()
