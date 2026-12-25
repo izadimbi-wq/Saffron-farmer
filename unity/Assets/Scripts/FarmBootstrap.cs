@@ -395,7 +395,9 @@ public static class FarmBootstrap
         CarPart("rear windshield", PrimitiveType.Cube, new Vector3(0f, 1.36f, 1.22f), new Vector3(1.42f, 0.48f, 0.07f), glass);
         CarPart("left side windows", PrimitiveType.Cube, new Vector3(-0.79f, 1.38f, 0.12f), new Vector3(0.045f, 0.43f, 1.75f), glass);
         CarPart("right side windows", PrimitiveType.Cube, new Vector3(0.79f, 1.38f, 0.12f), new Vector3(0.045f, 0.43f, 1.75f), glass);
-        CarPart("front grille", PrimitiveType.Cube, new Vector3(0f, 0.76f, -2.105f), new Vector3(0.72f, 0.22f, 0.045f), trim);
+        CarPart("large black diamond front grille", PrimitiveType.Cube, new Vector3(0f, 0.79f, -2.115f), new Vector3(1.20f, 0.55f, 0.055f), new Color(0.055f, 0.062f, 0.065f));
+        CarPart("lower front air intake", PrimitiveType.Cube, new Vector3(0f, 0.49f, -2.19f), new Vector3(1.22f, 0.16f, 0.07f), new Color(0.07f, 0.075f, 0.078f));
+        CarPart("silver lower bumper trim", PrimitiveType.Cube, new Vector3(0f, 0.37f, -2.18f), new Vector3(1.30f, 0.055f, 0.07f), new Color(0.62f, 0.64f, 0.62f));
         CarPart("front bumper", PrimitiveType.Cube, new Vector3(0f, 0.48f, -2.13f), new Vector3(1.78f, 0.18f, 0.16f), trim);
         CarPart("rear bumper", PrimitiveType.Cube, new Vector3(0f, 0.48f, 2.13f), new Vector3(1.78f, 0.18f, 0.16f), trim);
 
@@ -414,15 +416,38 @@ public static class FarmBootstrap
             }
             CarPart("side mirror", PrimitiveType.Cube, new Vector3(side * 0.98f, 1.38f, -0.82f),
                 new Vector3(0.22f, 0.16f, 0.25f), pearlWhite);
-            CarPart("front headlamp", PrimitiveType.Cube, new Vector3(side * 0.62f, 0.91f, -2.13f),
-                new Vector3(0.34f, 0.20f, 0.06f), new Color(0.93f, 0.91f, 0.72f));
+            CarPart("slim LED daytime running lamp", PrimitiveType.Cube, new Vector3(side * 0.65f, 1.10f, -2.14f),
+                new Vector3(0.48f, 0.055f, 0.045f), new Color(0.88f, 0.94f, 0.93f));
+            CarPart("lower main headlamp housing", PrimitiveType.Cube, new Vector3(side * 0.66f, 0.72f, -2.16f),
+                new Vector3(0.34f, 0.28f, 0.08f), new Color(0.08f, 0.09f, 0.09f));
+            CarPart("lower main headlamp lens", PrimitiveType.Cube, new Vector3(side * 0.66f, 0.75f, -2.205f),
+                new Vector3(0.23f, 0.13f, 0.025f), new Color(0.86f, 0.91f, 0.87f));
+            CarPart("amber front indicator", PrimitiveType.Cube, new Vector3(side * 0.66f, 0.56f, -2.21f),
+                new Vector3(0.25f, 0.055f, 0.025f), new Color(0.95f, 0.48f, 0.08f));
             CarPart("rear lamp", PrimitiveType.Cube, new Vector3(side * 0.66f, 0.92f, 2.13f),
                 new Vector3(0.28f, 0.38f, 0.06f), new Color(0.62f, 0.08f, 0.055f));
+            CarPart("black wheel arch front", PrimitiveType.Cube, new Vector3(side * 0.91f, 0.56f, -1.32f),
+                new Vector3(0.12f, 0.70f, 1.12f), trim);
+            CarPart("black wheel arch rear", PrimitiveType.Cube, new Vector3(side * 0.91f, 0.56f, 1.32f),
+                new Vector3(0.12f, 0.70f, 1.12f), trim);
+            CarPart("black side cladding", PrimitiveType.Cube, new Vector3(side * 0.91f, 0.38f, 0f),
+                new Vector3(0.12f, 0.22f, 2.15f), trim);
+            CarPart("side door handle front", PrimitiveType.Cube, new Vector3(side * 0.91f, 1.02f, -0.48f),
+                new Vector3(0.035f, 0.055f, 0.28f), new Color(0.60f, 0.62f, 0.61f));
+            CarPart("side door handle rear", PrimitiveType.Cube, new Vector3(side * 0.91f, 1.02f, 0.72f),
+                new Vector3(0.035f, 0.055f, 0.28f), new Color(0.60f, 0.62f, 0.61f));
         }
 
+        for (int side = -1; side <= 1; side += 2)
+        {
+            CarPart("black roof rail", PrimitiveType.Cube, new Vector3(side * 0.59f, 1.78f, 0.12f),
+                new Vector3(0.075f, 0.07f, 2.25f), rubber);
+            CarPart("black side step", PrimitiveType.Cube, new Vector3(side * 0.94f, 0.29f, 0.05f),
+                new Vector3(0.13f, 0.10f, 1.75f), rubber);
+        }
         // پلاک ساده و بدون شماره ساختگی.
-        CarPart("front license plate", PrimitiveType.Cube, new Vector3(0f, 0.60f, -2.17f),
-            new Vector3(0.42f, 0.12f, 0.025f), new Color(0.82f, 0.84f, 0.82f));
+        CarPart("front license plate", PrimitiveType.Cube, new Vector3(0f, 0.57f, -2.225f),
+            new Vector3(0.52f, 0.12f, 0.025f), new Color(0.82f, 0.84f, 0.82f));
     }
 
     private static void BuildPlayer()
