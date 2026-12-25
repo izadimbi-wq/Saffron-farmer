@@ -3,6 +3,7 @@ config_version=5
 
 [application]
 config/name="Saffron Farmer"
+config/icon="res://assets/game_logo.png"
 run/main_scene="res://scenes/main.tscn"
 
 [autoload]
